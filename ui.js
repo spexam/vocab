@@ -52,7 +52,7 @@ function tasksPanel() {
   const due = dueList().length, dl = diagLeftToday();
   const items = [
     { title: '輸入今天的新字', sub: `${tn.length} / ${tgt}${examActive() ? '（段考期間不自動補字）' : ''}`, done: tn.length >= tgt, go: 'input' },
-    { title: '背誦練習', sub: `會拼 ${nPr} / ${tn.length}`, done: tn.length > 0 && nPr === tn.length, go: 'practice' },
+    { title: '背誦練習', sub: `${tn.length} 個字`, done: quizState() === 'done', go: 'practice' },
     { title: '小測驗', sub: q === 'done' ? `答對 ${d.quizScore} / ${d.quizTotal}` : q === 'na' ? '段考期間沒有新字' : '還沒考', done: q === 'done', go: 'practice' },
     { title: '複習到期字', sub: d.reviewDone ? `完成 · 答對 ${d.reviewRight}/${d.reviewTotal}` : `${due} 個${dl ? ' · 含診斷字 ' + dl : ''}`, done: !!d.reviewDone, go: 'review' }
   ];
@@ -177,29 +177,56 @@ function practiceView() {
   if (P.quiz) return quizView(P);
   P.i = Math.min(P.i, tn.length - 1);
   const p = tn[P.i], o = getWord(p.wid);
-  const practiced = new Set(dayRow().practiced || []);
-  const stage = spellStage(o, { phase: P.phase, lookAct: 'hide', form: 'pracCheck', typed: P.typed, hint: '提示：' + hintOf(o.w),
-    buttons: P.phase === 'right' ? `<button class="btn" data-act="pracNext" autofocus>下一個（Enter）</button>` : `<button class="btn" data-act="pracRetry" autofocus>再拼一次</button><button class="btn ghost" data-act="pracNext">先跳過</button>` });
-  const okSet = new Set(tn.map((x, i) => practiced.has(x.wid) ? i : -1));
-  const nPr = tn.filter(x => practiced.has(x.wid)).length;
-  const main = `<div class="row between"><div class="muted">背誦練習 · 第 ${P.i + 1} / ${tn.length} 個字 · 已會拼 ${nPr} 個</div><div class="muted">看字 → 遮起來 → 憑記憶拼</div></div>
-    ${dots(tn.length, P.i, okSet, 'pracGo')}
+  const n = tn.length;
+  const nav = `<button class="btn ghost" data-act="pracMove" data-arg="-1" ${P.i === 0 ? 'disabled' : ''}>◀ 上一個</button>`;
+  const navR = `<button class="btn ghost" data-act="pracMove" data-arg="1" ${P.i === n - 1 ? 'disabled' : ''}>下一個 ▶</button>`;
+  const quizBtn = quizState() === 'todo' ? `<button class="btn dark" data-act="startQuiz">有把握了，開始小測驗</button>`
+    : `<span class="muted">小測驗已完成（第一次答對 ${dayRow().quizScore}/${dayRow().quizTotal}）</span><button class="btn ghost" data-act="quizAgain">再做一次小測驗</button>`;
+  const flipBtn = `<button class="btn ghost" data-act="flip">${P.mode === 'B' ? '↺ 翻回背誦' : '↻ 翻面（卡片模式）'}</button>`;
+  let stage, right;
+  if (P.mode === 'B') {
+    const showEn = P.show === 'en';
+    const front = showEn ? `<div class="card-big">${esc(o.w)}</div>` : `<div class="card-zh">${esc(o.zh)}</div><div class="muted">${esc(o.pos)}</div>`;
+    const ans = showEn ? `<span class="muted">${esc(o.pos)}</span> ${esc(o.zh)}` : `<b>${esc(o.w)}</b>`;
+    stage = `<div class="stage fixed card ${P.flipAnim ? 'flip-in' : ''}">
+      <div class="seg small">${[['en', '顯示英文'], ['zh', '顯示中文']].map(([k, t]) => `<button class="${(P.show || 'zh') === k ? 'on' : ''}" data-act="cardShow" data-arg="${k}">${t}</button>`).join('')}</div>
+      <div class="card-front">${front}</div>
+      <div class="reveal"><span class="reveal-hint">滑鼠移上來（平板長按）看答案</span><span class="reveal-ans">${ans}</span></div>
+      <div class="row">${nav}${navR}</div></div>`;
+    right = blankPanel('卡片模式：答案只在答案區顯示。');
+  } else {
+    if (P.phase === 'look') {
+      stage = `<div class="stage fixed ${P.flipAnim ? 'flip-in' : ''}">
+        <div class="slot-word xl">${esc(o.w)}</div>
+        <div class="zh2"><span class="muted">${esc(o.pos)}</span> ${esc(o.zh)}</div>
+        <div class="slot-hint"><button class="btn ghost icon" data-act="speak" data-arg="${esc(o.w)}" aria-label="播放發音">🔊</button></div>
+        <div class="slot-input"><div class="row nowrap">${nav}<button class="btn" data-act="hide" autofocus>遮起來，我來拼</button>${navR}</div></div>
+        <div class="slot-fb"><div class="muted">← → 方向鍵也可以換字</div></div></div>`;
+    } else {
+      stage = spellStage(o, { phase: P.phase, form: 'pracCheck', typed: P.typed, hint: '提示：' + hintOf(o.w),
+        buttons: P.phase === 'right' ? `<button class="btn" data-act="pracBack" autofocus>回到背誦（Enter）</button>${navR.replace('btn ghost', 'btn ghost')}`
+          : P.phase === 'wrong' ? `<button class="btn" data-act="pracRetry" autofocus>再拼一次</button><button class="btn ghost" data-act="pracBack">回到背誦</button>` : '' });
+    }
+    right = P.phase === 'look' ? wordPanel(p.wid, { foot: '按「遮起來」之後，這一欄會變淡、遮住拼法。' }) : P.phase === 'type' ? maskedPanel(p.wid) : wordPanel(p.wid);
+  }
+  P.flipAnim = false;
+  const main = `<div class="row between"><div class="muted">背誦練習 · 第 ${P.i + 1} / ${n} 個字</div>${flipBtn}</div>
+    ${dots(n, P.i, new Set(), 'pracGo')}
     ${stage}
-    <div class="row between"><div class="muted">每個字至少拼對一次，就算「會拼了」。</div>
-      ${quizState() === 'todo' ? `<button class="btn dark" data-act="startQuiz">有把握了，開始小測驗</button>` : `<span class="muted">小測驗已完成（答對 ${dayRow().quizScore}/${dayRow().quizTotal}）</span>`}</div>`;
-  return { main, right: P.phase === 'look' ? wordPanel(p.wid, { foot: '按「遮起來」之後，這一欄會變淡、遮住拼法。' }) : P.phase === 'type' ? maskedPanel(p.wid) : wordPanel(p.wid) };
+    <div class="row between"><div class="muted">${P.mode === 'B' ? '先想答案，再看答案區。' : '看字 → 遮起來 → 憑記憶拼'}</div><div class="row">${quizBtn}</div></div>`;
+  return { main, right };
 }
 function quizView(P) {
   if (P.qi >= P.qlist.length) {
     const wrong = P.qwrong;
     return { main: `<div class="empty"><h2>小測驗完成：答對 ${P.qscore} / ${P.qlist.length}</h2>
       ${wrong.length ? `<div>答錯的字：${wrong.map(w => `<b>${esc(getWord(w).w)}</b>`).join('、')}（明天會排進複習）</div><button class="btn ghost" data-act="quizRetryWrong">再練一次答錯的</button>` : '<div>全對，太棒了！</div>'}
-      <button class="btn" data-act="go" data-arg="review">去複習</button></div>` };
+      <div class="row"><button class="btn ghost" data-act="quizAgain">再做一次（不計分）</button><button class="btn" data-act="go" data-arg="review">去複習</button></div></div>` };
   }
   const wid = P.qlist[P.qi], o = getWord(wid);
   const stage = spellStage(o, { phase: P.phase, form: 'quizCheck', typed: P.typed, hint: '（小測驗沒有提示）', buttons: `<button class="btn" data-act="quizNext" autofocus>下一題（Enter）</button>` });
   const okSet = new Set(P.qresults ? P.qresults.map((r, i) => r ? i : -1) : []);
-  return { main: `<div class="quizbar"><b>${P.retry ? '再練一次答錯的字' : '小測驗 · 看中文和詞性，拼出英文'}</b><span>第 ${P.qi + 1} / ${P.qlist.length} 題 · 答對 ${P.qscore}</span></div>
+  return { main: `<div class="quizbar"><b>${P.retry ? '小測驗（再做一次，不計分）' : '小測驗 · 看中文和詞性，拼出英文'}</b><span>第 ${P.qi + 1} / ${P.qlist.length} 題 · 答對 ${P.qscore}</span></div>
     ${dots(P.qlist.length, P.qi, okSet, null)}
     ${stage}<div class="row between"><div class="muted">${P.retry ? '這一輪不計分。' : '小測驗答錯的字，明天會再排進複習。'}</div><button class="btn ghost" data-act="endQuiz">回到練習</button></div>`,
     right: P.phase === 'type' ? blankPanel('小測驗中不顯示提示和例句。') : wordPanel(wid) };
@@ -464,6 +491,11 @@ const ACT = {
   autoFill() { const n = autoFill(); S.inputMsg = { kind: n ? 'ok' : 'warn', html: n ? `已補入 ${n} 個字。` : '沒有可以補的字。' }; updDay({ newTarget: newTarget(), newWords: todayNew().length }); render(); },
   hide() { S.prac.phase = 'type'; render(); },
   pracGo(i) { S.prac.i = +i; S.prac.phase = 'look'; render(); },
+  pracMove(d) { const n = todayNew().length; S.prac.i = Math.max(0, Math.min(n - 1, S.prac.i + +d)); S.prac.phase = 'look'; render(); },
+  pracBack() { S.prac.phase = 'look'; render(); },
+  flip() { const P = S.prac; P.mode = P.mode === 'B' ? 'A' : 'B'; P.phase = 'look'; P.show = P.show || 'zh'; P.flipAnim = true; render(); },
+  cardShow(k) { S.prac.show = k; render(); },
+  quizAgain() { const P = S.prac; Object.assign(P, { quiz: true, qlist: shuffle(todayNew().map(p => p.wid)), qi: 0, qscore: 0, qwrong: [], qresults: [], phase: 'type', retry: true }); render(); },
   pracCheck(fd) {
     const t = String(fd.get('t') || '').trim(); if (!t) return;
     const p = todayNew()[S.prac.i]; const ok = checkSpelling(p.wid, t);
@@ -576,9 +608,16 @@ document.addEventListener('change', e => {
   if (el.dataset.ans && S.test) { S.test.ans[el.dataset.ans] = el.value; saveDraft(); const bar = $('.quizbar span'); if (bar && S.test.stage === 'mc') { const T = S.test; bar.textContent = `已作答 ${Object.keys(T.ans).filter(k => String(T.ans[k]).trim() !== '').length} / ${T.paper.spell.length + paperTotal(T.paper)}`; } }
 });
 document.addEventListener('input', e => { const el = e.target; if (el.dataset.ans && S.test && el.tagName === 'INPUT' && el.type !== 'radio') { S.test.ans[el.dataset.ans] = el.value; saveDraft(); } });
+['pointerdown', 'pointerup', 'pointercancel', 'pointerleave'].forEach(ev => document.addEventListener(ev, e => {
+  const r = e.target.closest && e.target.closest('.reveal'); if (!r) return;
+  if (ev === 'pointerdown' && e.pointerType !== 'mouse') r.classList.add('show');
+  else if (ev !== 'pointerdown') r.classList.remove('show');
+}, true));
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.reveal')) e.preventDefault(); });
 document.addEventListener('keydown', e => {
   const tg = e.target.tagName;
   if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return;
+  if (S.screen === 'practice' && S.prac && !S.prac.quiz && (S.prac.phase === 'look' || S.prac.mode === 'B') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); return ACT.pracMove(e.key === 'ArrowLeft' ? -1 : 1); }
   const rev = S.screen === 'review' ? S.rev : S.screen === 'diag' ? S.dg : null;
   if (rev && rev.phase === 'ask' && rev.items && rev.items[rev.i] && rev.items[rev.i].type === 'diag' && /^[1-4]$/.test(e.key)) { e.preventDefault(); ACT[(S.screen === 'review' ? 'rev' : 'dg') + 'Diag'](+e.key - 1); }
 });
