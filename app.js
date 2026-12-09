@@ -3,7 +3,8 @@
 
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.API_URL;
-const INTERVALS = [1, 1, 2, 4, 7, 15, 30, 60]; // 依 box 的複習間隔（天）
+const INTERVALS = [1, 1, 3, 7, 14, 30, 90, 180]; // 依 box 的複習間隔（天）：隔天、3 天、1 週、2 週、1 個月、3 個月、6 個月
+const DIAG_OK_BOX = 4; // 診斷答對：14 天後再出，之後 1、3、6 個月
 const DAILY_TARGET = 12;
 const DIAG_PER_DAY = 5;
 const DIAG_SESSION = 20;
@@ -209,7 +210,7 @@ function srsResult(wid, ok) {
   const p = DB.progress[wid]; if (!p) return;
   const t = today();
   let box = ok ? Math.min(num(p.box) + 1, 7) : 1;
-  patchP(wid, { status: 'learning', box, due: addDays(t, ok ? INTERVALS[box] : 1), right: num(p.right) + (ok ? 1 : 0), wrong: num(p.wrong) + (ok ? 0 : 1), lastSeen: t });
+  patchP(wid, { status: ok && p.status === 'known' ? 'known' : 'learning', box, due: addDays(t, ok ? INTERVALS[box] : 1), right: num(p.right) + (ok ? 1 : 0), wrong: num(p.wrong) + (ok ? 0 : 1), lastSeen: t });
 }
 function checkSpelling(wid, typed) { const t = String(typed || '').trim().toLowerCase().replace(/\s+/g, ' '); return !!t && getWord(wid).answers.includes(t); }
 function diagPool(levels = [1, 2, 3, 4, 5]) { return WLIST.filter(o => levels.includes(o.lv) && untouched(o.id)); }
@@ -221,16 +222,16 @@ function diagQuestion(wid) {
 }
 function diagResult(wid, ok) {
   const o = W[wid]; const t = today();
-  if (ok) setP({ wid, word: o.w, zh: o.zh, pos: o.pos, lv: o.lv, source: 'diag', tag: '', status: 'known', box: 0, due: '', added: '', right: 1, wrong: 0, lastSeen: t, ord: Date.now(), note: '' });
-  else setP({ wid, word: o.w, zh: o.zh, pos: o.pos, lv: o.lv, source: 'diag', tag: '', status: 'learning', box: 0, due: addDays(t, 1), added: t, right: 0, wrong: 1, lastSeen: t, ord: Date.now(), note: '' });
+  if (ok) setP({ wid, word: o.w, zh: o.zh, pos: o.pos, lv: o.lv, source: 'diag', tag: '', status: 'known', box: DIAG_OK_BOX, due: addDays(t, INTERVALS[DIAG_OK_BOX]), added: '', right: 1, wrong: 0, lastSeen: t, ord: Date.now(), note: '' });
+  else setP({ wid, word: o.w, zh: o.zh, pos: o.pos, lv: o.lv, source: 'diag', tag: '', status: 'learning', box: 1, due: addDays(t, 1), added: t, right: 0, wrong: 1, lastSeen: t, ord: Date.now(), note: '' });
 }
 function dueList() {
   const t = today(), e = examActive();
-  let due = rows().filter(p => p.status === 'learning' && p.due && p.due <= t && (!e || inRange(p.tag, e)));
+  let due = rows().filter(p => (p.status === 'learning' || p.status === 'known') && p.due && p.due <= t && (!e || inRange(p.tag, e)));
   due.sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.box - b.box));
   if (e && due.length < 20) {
     const ids = new Set(due.map(p => p.wid));
-    const more = rows().filter(p => p.status === 'learning' && !ids.has(p.wid) && inRange(p.tag, e) && p.lastSeen !== t).sort((a, b) => (a.lastSeen || '') < (b.lastSeen || '') ? -1 : 1);
+    const more = rows().filter(p => (p.status === 'learning' || p.status === 'known') && !ids.has(p.wid) && inRange(p.tag, e) && p.lastSeen !== t).sort((a, b) => (a.lastSeen || '') < (b.lastSeen || '') ? -1 : 1);
     due = due.concat(more.slice(0, 20 - due.length));
   }
   return due;
