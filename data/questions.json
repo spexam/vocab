@@ -1,0 +1,1992 @@
+{
+"vocab": [
+{
+"id": "V001",
+"word": "abandon",
+"wid": 3007,
+"q": "The kitten had been ____ by its owner, so the volunteers took it to an animal shelter.",
+"opts": [
+"adapted",
+"abandoned",
+"absorbed",
+"accompanied"
+],
+"ans": 1,
+"exp": "答案 abandoned（拋棄）。句意：這隻小貓被主人遺棄了，所以志工把牠帶到動物收容所。\n其他選項：absorbed（吸收）；accompanied（陪同）；adapted（使適應）"
+},
+{
+"id": "V002",
+"word": "abandon",
+"wid": 3007,
+"q": "Because of the heavy storm, the climbers had to ____ their plan to reach the top and return to the camp.",
+"opts": [
+"achieve",
+"expand",
+"abandon",
+"announce"
+],
+"ans": 2,
+"exp": "答案 abandon（拋棄）。句意：因為暴風雨，登山者只好放棄攻頂計畫，回到營地。\n其他選項：achieve（達成）；announce（宣布）；expand（展開）"
+},
+{
+"id": "V003",
+"word": "absorb",
+"wid": 3009,
+"q": "A sponge can ____ a large amount of water, so it is useful for cleaning up spills.",
+"opts": [
+"assign",
+"absorb",
+"admire",
+"abandon"
+],
+"ans": 1,
+"exp": "答案 absorb（吸收）。句意：海綿能吸收大量的水，所以很適合清理打翻的液體。\n其他選項：abandon（拋棄）；admire（欽佩 欣賞）；assign（指派）"
+},
+{
+"id": "V004",
+"word": "absorb",
+"wid": 3009,
+"q": "The student was so ____ in the novel that she didn't hear her mother calling her.",
+"opts": [
+"absorbed",
+"accused",
+"defeated",
+"adopted"
+],
+"ans": 0,
+"exp": "答案 absorbed（吸收）。句意：這個學生太專注於小說，連媽媽叫她都沒聽到。（be absorbed in 專注於）\n其他選項：accused（指控）；adopted（採取）；defeated（失敗）"
+},
+{
+"id": "V005",
+"word": "accompany",
+"wid": 3016,
+"q": "Children under twelve must be ____ by an adult when they visit the museum.",
+"opts": [
+"accused",
+"accompanied",
+"accomplished",
+"absorbed"
+],
+"ans": 1,
+"exp": "答案 accompanied（陪同）。句意：十二歲以下兒童參觀博物館須由成人陪同。\n其他選項：accomplished（完成）；accused（指控）；absorbed（吸收）"
+},
+{
+"id": "V006",
+"word": "accompany",
+"wid": 3016,
+"q": "The singer's beautiful voice was ____ by soft piano music.",
+"opts": [
+"attached",
+"acquired",
+"adopted",
+"accompanied"
+],
+"ans": 3,
+"exp": "答案 accompanied（陪同）。句意：歌手優美的歌聲有輕柔的鋼琴伴奏。\n其他選項：acquired（取得）；attached（附加）；adopted（採取）"
+},
+{
+"id": "V007",
+"word": "adapt",
+"wid": 3024,
+"q": "It took the new student a few weeks to ____ to life in a different country.",
+"opts": [
+"absorb",
+"accuse",
+"adopt",
+"adapt"
+],
+"ans": 3,
+"exp": "答案 adapt（使適應）。句意：新同學花了幾週才適應在另一個國家的生活。（adapt to 適應；adopt 採用／領養，易混淆）\n其他選項：adopt（採取）；absorb（吸收）；accuse（指控）"
+},
+{
+"id": "V008",
+"word": "adapt",
+"wid": 3024,
+"q": "Some animals, such as polar bears, have ____ to extremely cold weather.",
+"opts": [
+"attracted",
+"adapted",
+"abandoned",
+"adopted"
+],
+"ans": 1,
+"exp": "答案 adapted（使適應）。句意：有些動物，例如北極熊，已經適應了極冷的天氣。\n其他選項：adopted（採取）；attracted（吸引）；abandoned（拋棄）"
+},
+{
+"id": "V009",
+"word": "annoy",
+"wid": 3048,
+"q": "My little brother kept kicking my chair, which really ____ me.",
+"opts": [
+"assured",
+"inspired",
+"annoyed",
+"convinced"
+],
+"ans": 2,
+"exp": "答案 annoyed（使惱怒）。句意：弟弟一直踢我的椅子，真的讓我很煩。\n其他選項：assured（保證）；inspired（鼓舞）；convinced（說服）"
+},
+{
+"id": "V010",
+"word": "annoy",
+"wid": 3048,
+"q": "It is ____ when people talk loudly on their phones in the library.",
+"opts": [
+"annoying",
+"convincing",
+"inspiring",
+"promising"
+],
+"ans": 0,
+"exp": "答案 annoying（使惱怒）。句意：有人在圖書館大聲講電話很惱人。\n其他選項：inspiring（鼓舞）；convincing（說服）；promising（有希望的）"
+},
+{
+"id": "V011",
+"word": "calculate",
+"wid": 3119,
+"q": "Use your calculator to ____ the total cost of the trip, including hotel and meals.",
+"opts": [
+"celebrate",
+"cultivate",
+"circulate",
+"calculate"
+],
+"ans": 3,
+"exp": "答案 calculate（計算）。句意：用計算機算出這趟旅行的總花費，包括住宿和餐費。\n其他選項：celebrate（慶祝）；cultivate（耕種）；circulate（循環）"
+},
+{
+"id": "V012",
+"word": "calculate",
+"wid": 3119,
+"q": "The scientists ____ that the comet would pass close to the Earth in 2061.",
+"opts": [
+"criticized",
+"classified",
+"confessed",
+"calculated"
+],
+"ans": 3,
+"exp": "答案 calculated（計算）。句意：科學家推算這顆彗星會在 2061 年接近地球。\n其他選項：criticized（批評）；classified（將...分類）；confessed（坦白）"
+},
+{
+"id": "V013",
+"word": "concentrate",
+"wid": 3178,
+"q": "It's hard to ____ on my homework when the TV is on.",
+"opts": [
+"celebrate",
+"criticize",
+"concentrate",
+"cooperate"
+],
+"ans": 2,
+"exp": "答案 concentrate（集中 專注）。句意：電視開著的時候，我很難專心寫作業。（concentrate on 專注於）\n其他選項：cooperate（合作）；celebrate（慶祝）；criticize（批評）"
+},
+{
+"id": "V014",
+"word": "concentrate",
+"wid": 3178,
+"q": "Most of the country's population is ____ in the big cities along the coast.",
+"opts": [
+"concentrated",
+"consumed",
+"convinced",
+"contributed"
+],
+"ans": 0,
+"exp": "答案 concentrated（集中 專注）。句意：這個國家大部分人口集中在沿海大城市。\n其他選項：contributed（貢獻）；consumed（消耗）；convinced（說服）"
+},
+{
+"id": "V015",
+"word": "consume",
+"wid": 3204,
+"q": "Large cars ____ more gas than small ones, so they cost more to drive.",
+"opts": [
+"confess",
+"convince",
+"construct",
+"consume"
+],
+"ans": 3,
+"exp": "答案 consume（消耗）。句意：大車比小車耗油，所以開起來比較花錢。\n其他選項：convince（說服）；confess（坦白）；construct（建造）"
+},
+{
+"id": "V016",
+"word": "consume",
+"wid": 3204,
+"q": "Playing video games all night ____ most of his free time, leaving little time for study.",
+"opts": [
+"constructed",
+"consumed",
+"contributed",
+"concentrated"
+],
+"ans": 1,
+"exp": "答案 consumed（消耗）。句意：整晚打電動耗掉他大部分空閒時間，幾乎沒時間讀書。\n其他選項：contributed（貢獻）；constructed（建造）；concentrated（集中 專注）"
+},
+{
+"id": "V017",
+"word": "contribute",
+"wid": 3215,
+"q": "Everyone in the class ____ some money to buy a birthday present for our teacher.",
+"opts": [
+"calculated",
+"contributed",
+"distributed",
+"consumed"
+],
+"ans": 1,
+"exp": "答案 contributed（貢獻）。句意：全班每個人都出了一點錢，買生日禮物送老師。（distribute 是「分發」出去，不合語意）\n其他選項：distributed（分發）；consumed（消耗）；calculated（計算）"
+},
+{
+"id": "V018",
+"word": "contribute",
+"wid": 3215,
+"q": "Lack of sleep can ____ to poor performance at school.",
+"opts": [
+"object",
+"consult",
+"adapt",
+"contribute"
+],
+"ans": 3,
+"exp": "答案 contribute（貢獻）。句意：睡眠不足可能導致在校表現不佳。（contribute to 促成、導致）\n其他選項：adapt（使適應）；object（反對 抗議）；consult（商議）"
+},
+{
+"id": "V019",
+"word": "convince",
+"wid": 3222,
+"q": "I tried to ____ my parents that the trip would be safe, but they still said no.",
+"opts": [
+"contribute",
+"consult",
+"conquer",
+"convince"
+],
+"ans": 3,
+"exp": "答案 convince（說服）。句意：我試著說服爸媽這趟旅行很安全，但他們還是不答應。（convince sb. that…）\n其他選項：consult（商議）；conquer（征服）；contribute（貢獻）"
+},
+{
+"id": "V020",
+"word": "convince",
+"wid": 3222,
+"q": "The lawyer's strong evidence ____ the judge that the man was innocent.",
+"opts": [
+"concentrated",
+"convinced",
+"confessed",
+"consumed"
+],
+"ans": 1,
+"exp": "答案 convinced（說服）。句意：律師的有力證據讓法官相信這名男子是無辜的。\n其他選項：confessed（坦白）；consumed（消耗）；concentrated（集中 專注）"
+},
+{
+"id": "V021",
+"word": "cope",
+"wid": 3226,
+"q": "After losing her job, she found it hard to ____ with the stress of paying the rent.",
+"opts": [
+"cope",
+"cooperate",
+"consult",
+"communicate"
+],
+"ans": 0,
+"exp": "答案 cope（應付）。句意：失業後，她覺得很難應付付房租的壓力。（cope with 應付）\n其他選項：cooperate（合作）；consult（商議）；communicate（溝通）"
+},
+{
+"id": "V022",
+"word": "cope",
+"wid": 3226,
+"q": "Hospitals in the area could not ____ with the large number of patients during the flu season.",
+"opts": [
+"cope",
+"compare",
+"combine",
+"connect"
+],
+"ans": 0,
+"exp": "答案 cope（應付）。句意：流感季期間，這一區的醫院應付不了大量的病人。\n其他選項：compare（比較）；connect（連接）；combine（結合）"
+},
+{
+"id": "V023",
+"word": "deserve",
+"wid": 3278,
+"q": "You worked so hard on this project; you ____ a good rest.",
+"opts": [
+"preserve",
+"observe",
+"reserve",
+"deserve"
+],
+"ans": 3,
+"exp": "答案 deserve（該受）。句意：你為這個專案這麼努力，應該好好休息一下。（字形相近：reserve 預訂、preserve 保存、observe 觀察）\n其他選項：reserve（保留）；preserve（維護）；observe（觀察）"
+},
+{
+"id": "V024",
+"word": "deserve",
+"wid": 3278,
+"q": "The firefighters who saved the children ____ our respect and thanks.",
+"opts": [
+"deserve",
+"devote",
+"divide",
+"design"
+],
+"ans": 0,
+"exp": "答案 deserve（該受）。句意：救出孩子的消防員值得我們的尊敬與感謝。\n其他選項：devote（奉獻）；divide（分成）；design（設計）"
+},
+{
+"id": "V025",
+"word": "distinguish",
+"wid": 3309,
+"q": "The twins look so alike that even their teacher can't ____ one from the other.",
+"opts": [
+"dismiss",
+"distinguish",
+"demonstrate",
+"establish"
+],
+"ans": 1,
+"exp": "答案 distinguish（區別）。句意：這對雙胞胎長得太像，連老師都分辨不出誰是誰。（distinguish A from B）\n其他選項：dismiss（解散）；establish（建立）；demonstrate（示範）"
+},
+{
+"id": "V026",
+"word": "distinguish",
+"wid": 3309,
+"q": "The ability to use language ____ humans from other animals.",
+"opts": [
+"distributes",
+"discourages",
+"distinguishes",
+"disturbs"
+],
+"ans": 2,
+"exp": "答案 distinguishes（區別）。句意：使用語言的能力使人類有別於其他動物。\n其他選項：discourages（使氣餒）；distributes（分發）；disturbs（妨礙）"
+},
+{
+"id": "V027",
+"word": "exaggerate",
+"wid": 3374,
+"q": "He ____ when he said he caught a fish as big as a car.",
+"opts": [
+"exaggerated",
+"exhausted",
+"examined",
+"explored"
+],
+"ans": 0,
+"exp": "答案 exaggerated（誇大 誇張）。句意：他說釣到一條像車子一樣大的魚，太誇張了。\n其他選項：examined（考試）；exhausted（用完）；explored（探究）"
+},
+{
+"id": "V028",
+"word": "exaggerate",
+"wid": 3374,
+"q": "Don't believe everything she says; she always ____ her problems to get attention.",
+"opts": [
+"examines",
+"estimates",
+"exaggerates",
+"exchanges"
+],
+"ans": 2,
+"exp": "答案 exaggerates（誇大 誇張）。句意：別全信她的話，她總是誇大自己的問題來博取關注。\n其他選項：estimates（評估）；examines（考試）；exchanges（交換）"
+},
+{
+"id": "V029",
+"word": "identify",
+"wid": 3508,
+"q": "The police used the camera images to ____ the man who stole the car.",
+"opts": [
+"identify",
+"illustrate",
+"imitate",
+"imply"
+],
+"ans": 0,
+"exp": "答案 identify（辨別）。句意：警方用監視器畫面辨認出偷車的男子。\n其他選項：imitate（模仿）；imply（暗示）；illustrate（說明(用圖或舉例)）"
+},
+{
+"id": "V030",
+"word": "identify",
+"wid": 3508,
+"q": "Scientists have ____ a new species of frog in the rainforest.",
+"opts": [
+"interrupted",
+"identified",
+"imitated",
+"implied"
+],
+"ans": 1,
+"exp": "答案 identified（辨別）。句意：科學家在雨林中辨識出一種新的青蛙。\n其他選項：imitated（模仿）；interrupted（打斷）；implied（暗示）"
+},
+{
+"id": "V031",
+"word": "imitate",
+"wid": 3518,
+"q": "Parrots can ____ human voices, so some of them seem to talk.",
+"opts": [
+"imitate",
+"inspire",
+"intend",
+"imply"
+],
+"ans": 0,
+"exp": "答案 imitate（模仿）。句意：鸚鵡能模仿人的聲音，所以有些看起來像在說話。\n其他選項：imply（暗示）；inspire（鼓舞）；intend（想要）"
+},
+{
+"id": "V032",
+"word": "imitate",
+"wid": 3518,
+"q": "Young children learn by ____ the behavior of adults around them.",
+"opts": [
+"insulting",
+"imposing",
+"imitating",
+"interrupting"
+],
+"ans": 2,
+"exp": "答案 imitating（模仿）。句意：幼兒藉由模仿身邊大人的行為來學習。\n其他選項：interrupting（打斷）；imposing（令人印象深刻的）；insulting（侮辱）"
+},
+{
+"id": "V033",
+"word": "inspire",
+"wid": 3544,
+"q": "The story of the blind runner ____ many young people to never give up.",
+"opts": [
+"installed",
+"inspected",
+"inspired",
+"injured"
+],
+"ans": 2,
+"exp": "答案 inspired（鼓舞）。句意：這位視障跑者的故事激勵許多年輕人永不放棄。（inspire sb. to V）\n其他選項：inspected（檢查）；installed（安裝(軟體)）；injured（傷害）"
+},
+{
+"id": "V034",
+"word": "inspire",
+"wid": 3544,
+"q": "The artist said that her paintings were ____ by the beautiful mountains where she grew up.",
+"opts": [
+"installed",
+"interpreted",
+"imitated",
+"inspired"
+],
+"ans": 3,
+"exp": "答案 inspired（鼓舞）。句意：畫家說她的畫作靈感來自她成長地方的美麗山景。\n其他選項：interpreted（解釋）；installed（安裝(軟體)）；imitated（模仿）"
+},
+{
+"id": "V035",
+"word": "predict",
+"wid": 3761,
+"q": "Weather experts ____ that there will be heavy rain this weekend.",
+"opts": [
+"protect",
+"preserve",
+"prevent",
+"predict"
+],
+"ans": 3,
+"exp": "答案 predict（預料 預測）。句意：氣象專家預測這個週末會下大雨。\n其他選項：protect（保護）；prevent（防止）；preserve（維護）"
+},
+{
+"id": "V036",
+"word": "predict",
+"wid": 3761,
+"q": "No one could have ____ that the small company would become so successful.",
+"opts": [
+"promoted",
+"persuaded",
+"predicted",
+"preserved"
+],
+"ans": 2,
+"exp": "答案 predicted（預料 預測）。句意：沒有人能預料到這家小公司會這麼成功。\n其他選項：preserved（維護）；promoted（促進）；persuaded（說服）"
+},
+{
+"id": "V037",
+"word": "anxiety",
+"wid": 3050,
+"q": "Many students feel a lot of ____ before important exams.",
+"opts": [
+"agency",
+"apology",
+"authority",
+"anxiety"
+],
+"ans": 3,
+"exp": "答案 anxiety（焦慮）。句意：很多學生在重要考試前非常焦慮。\n其他選項：authority（當局）；agency（代辦處）；apology（道歉）"
+},
+{
+"id": "V038",
+"word": "anxiety",
+"wid": 3050,
+"q": "Taking deep breaths can help reduce ____ and calm your mind.",
+"opts": [
+"assistance",
+"anxiety",
+"accuracy",
+"admission"
+],
+"ans": 1,
+"exp": "答案 anxiety（焦慮）。句意：深呼吸可以幫助減輕焦慮、讓心情平靜。\n其他選項：accuracy（準確度）；admission（承認）；assistance（援助）"
+},
+{
+"id": "V039",
+"word": "atmosphere",
+"wid": 3077,
+"q": "The restaurant has a warm and friendly ____, so people like to stay there for hours.",
+"opts": [
+"analysis",
+"assembly",
+"aspect",
+"atmosphere"
+],
+"ans": 3,
+"exp": "答案 atmosphere（大氣）。句意：這家餐廳氣氛溫暖友善，所以大家喜歡在那裡待好幾個小時。\n其他選項：aspect（方面）；assembly（集會）；analysis（分析）"
+},
+{
+"id": "V040",
+"word": "atmosphere",
+"wid": 3077,
+"q": "Carbon dioxide in the Earth's ____ traps heat and makes the planet warmer.",
+"opts": [
+"atmosphere",
+"harmony",
+"horizon",
+"capacity"
+],
+"ans": 0,
+"exp": "答案 atmosphere（大氣）。句意：地球大氣層中的二氧化碳會留住熱，使地球變暖。\n其他選項：horizon（地平線）；harmony（和睦）；capacity（容量）"
+},
+{
+"id": "V041",
+"word": "ancestor",
+"wid": 3046,
+"q": "Our ____ came to Taiwan from China about three hundred years ago.",
+"opts": [
+"consultants",
+"colleagues",
+"applicants",
+"ancestors"
+],
+"ans": 3,
+"exp": "答案 ancestors（祖宗）。句意：我們的祖先大約三百年前從中國來到臺灣。（「三百年前」是關鍵）\n其他選項：applicants（申請人）；colleagues（同事）；consultants（顧問）"
+},
+{
+"id": "V042",
+"word": "ancestor",
+"wid": 3046,
+"q": "Scientists believe that birds and dinosaurs share a common ____.",
+"opts": [
+"agent",
+"ingredient",
+"accent",
+"ancestor"
+],
+"ans": 3,
+"exp": "答案 ancestor（祖宗）。句意：科學家相信鳥類和恐龍有共同的祖先。\n其他選項：ingredient（組成部分）；accent（重音）；agent（代理人）"
+},
+{
+"id": "V043",
+"word": "barrier",
+"wid": 3093,
+"q": "Language can be a ____ for foreigners trying to find jobs in Taiwan.",
+"opts": [
+"barrier",
+"bargain",
+"battery",
+"bulletin"
+],
+"ans": 0,
+"exp": "答案 barrier（障礙物 路障）。句意：語言可能是外國人在臺灣找工作的障礙。\n其他選項：bargain（討價還價）；battery（電池）；bulletin（公告）"
+},
+{
+"id": "V044",
+"word": "barrier",
+"wid": 3093,
+"q": "The police put up a ____ to stop cars from entering the street.",
+"opts": [
+"cabinet",
+"barrier",
+"blade",
+"basin"
+],
+"ans": 1,
+"exp": "答案 barrier（障礙物 路障）。句意：警方設了路障，阻止車輛進入這條街。\n其他選項：cabinet（櫥櫃）；basin（盆）；blade（刀鋒 刀口）"
+},
+{
+"id": "V045",
+"word": "candidate",
+"wid": 3123,
+"q": "Three ____ are running for mayor in this year's election.",
+"opts": [
+"critics",
+"colleagues",
+"candidates",
+"consumers"
+],
+"ans": 2,
+"exp": "答案 candidates（候選人）。句意：今年的選舉有三位候選人角逐市長。\n其他選項：colleagues（同事）；critics（批評家）；consumers（消費者）"
+},
+{
+"id": "V046",
+"word": "candidate",
+"wid": 3123,
+"q": "She is the best ____ for the job because she speaks four languages.",
+"opts": [
+"candidate",
+"consumer",
+"conductor",
+"companion"
+],
+"ans": 0,
+"exp": "答案 candidate（候選人）。句意：她會說四種語言，是這份工作的最佳人選。\n其他選項：consumer（消費者）；conductor（領導者）；companion（同伴）"
+},
+{
+"id": "V047",
+"word": "consequence",
+"wid": 3192,
+"q": "If you don't study, you will have to face the ____ of failing the test.",
+"opts": [
+"contributions",
+"consequences",
+"conferences",
+"compositions"
+],
+"ans": 1,
+"exp": "答案 consequences（結果）。句意：如果你不讀書，就得面對考試不及格的後果。\n其他選項：conferences（會議）；contributions（貢獻）；compositions（作文）"
+},
+{
+"id": "V048",
+"word": "consequence",
+"wid": 3192,
+"q": "Climate change has serious ____ for farmers, such as drought and crop failure.",
+"opts": [
+"consequences",
+"contests",
+"conventions",
+"concepts"
+],
+"ans": 0,
+"exp": "答案 consequences（結果）。句意：氣候變遷對農民造成嚴重後果，例如乾旱與作物歉收。\n其他選項：conventions（慣例）；concepts（概念）；contests（比賽）"
+},
+{
+"id": "V049",
+"word": "deadline",
+"wid": 3258,
+"q": "The ____ for the science report is next Friday, so don't hand it in late.",
+"opts": [
+"feedback",
+"headline",
+"deadline",
+"landmark"
+],
+"ans": 2,
+"exp": "答案 deadline（截止期限）。句意：自然科報告的截止日期是下週五，別遲交。\n其他選項：headline（頭條新聞）；landmark（地標）；feedback（意見回饋）"
+},
+{
+"id": "V050",
+"word": "deadline",
+"wid": 3258,
+"q": "Reporters often work under great pressure to meet ____.",
+"opts": [
+"landmarks",
+"rhythms",
+"deadlines",
+"margins"
+],
+"ans": 2,
+"exp": "答案 deadlines（截止期限）。句意：記者常在巨大壓力下趕截稿期限。（meet a deadline 趕上期限）\n其他選項：landmarks（地標）；margins（邊）；rhythms（節奏）"
+},
+{
+"id": "V051",
+"word": "evidence",
+"wid": 3372,
+"q": "There is no ____ that the man was at the scene of the crime.",
+"opts": [
+"exception",
+"emphasis",
+"era",
+"evidence"
+],
+"ans": 3,
+"exp": "答案 evidence（證據）。句意：沒有證據顯示這名男子曾在犯罪現場。\n其他選項：emphasis（強調）；era（年代）；exception（例外）"
+},
+{
+"id": "V052",
+"word": "evidence",
+"wid": 3372,
+"q": "Scientists are still looking for ____ of life on other planets.",
+"opts": [
+"efficiency",
+"evidence",
+"emphasis",
+"enthusiasm"
+],
+"ans": 1,
+"exp": "答案 evidence（證據）。句意：科學家仍在尋找其他星球上有生命的證據。\n其他選項：emphasis（強調）；efficiency（效率）；enthusiasm（熱情）"
+},
+{
+"id": "V053",
+"word": "ingredient",
+"wid": 3536,
+"q": "Flour, eggs, and sugar are the main ____ of this cake.",
+"opts": [
+"ingredients",
+"infections",
+"instruments",
+"inventions"
+],
+"ans": 0,
+"exp": "答案 ingredients（組成部分）。句意：麵粉、蛋和糖是這個蛋糕的主要材料。\n其他選項：instruments（儀器）；inventions（發明）；infections（傳染）"
+},
+{
+"id": "V054",
+"word": "ingredient",
+"wid": 3536,
+"q": "Hard work is a key ____ of success.",
+"opts": [
+"instinct",
+"infant",
+"incident",
+"ingredient"
+],
+"ans": 3,
+"exp": "答案 ingredient（組成部分）。句意：努力是成功的關鍵要素。\n其他選項：incident（事件）；infant（嬰兒）；instinct（本能）"
+},
+{
+"id": "V055",
+"word": "obstacle",
+"wid": 3688,
+"q": "Lack of money was the biggest ____ to her dream of studying abroad.",
+"opts": [
+"orbit",
+"obstacle",
+"opera",
+"option"
+],
+"ans": 1,
+"exp": "答案 obstacle（障礙(物)）。句意：缺錢是她出國留學夢想的最大障礙。\n其他選項：option（選擇）；orbit（(天體等)的軌道）；opera（歌劇）"
+},
+{
+"id": "V056",
+"word": "obstacle",
+"wid": 3688,
+"q": "The runners had to jump over several ____ during the race.",
+"opts": [
+"objections",
+"obstacles",
+"observations",
+"occupations"
+],
+"ans": 1,
+"exp": "答案 obstacles（障礙(物)）。句意：跑者在比賽中必須跳過好幾個障礙物。\n其他選項：objections（反對）；observations（觀察）；occupations（工作）"
+},
+{
+"id": "V057",
+"word": "outcome",
+"wid": 3704,
+"q": "Nobody knows what the ____ of the election will be until all the votes are counted.",
+"opts": [
+"outcome",
+"offense",
+"overcoat",
+"income"
+],
+"ans": 0,
+"exp": "答案 outcome（結果 結局）。句意：在所有選票開完之前，沒有人知道選舉結果。\n其他選項：income（收入）；overcoat（大衣）；offense（冒犯）"
+},
+{
+"id": "V058",
+"word": "outcome",
+"wid": 3704,
+"q": "The doctor was happy with the ____ of the operation; the patient recovered quickly.",
+"opts": [
+"occasion",
+"obedience",
+"outcome",
+"objection"
+],
+"ans": 2,
+"exp": "答案 outcome（結果 結局）。句意：醫生對手術結果很滿意，病人恢復得很快。\n其他選項：objection（反對）；obedience（服從）；occasion（場合）"
+},
+{
+"id": "V059",
+"word": "reputation",
+"wid": 3841,
+"q": "The restaurant has a good ____ for fresh seafood, so it's always full.",
+"opts": [
+"reservation",
+"reputation",
+"revolution",
+"regulation"
+],
+"ans": 1,
+"exp": "答案 reputation（名譽）。句意：這家餐廳以新鮮海鮮聞名，所以總是客滿。（have a reputation for 以…聞名）\n其他選項：regulation（規則）；reservation（保留）；revolution（革命）"
+},
+{
+"id": "V060",
+"word": "reputation",
+"wid": 3841,
+"q": "Lying to customers could damage the company's ____.",
+"opts": [
+"resolution",
+"reputation",
+"repetition",
+"recreation"
+],
+"ans": 1,
+"exp": "答案 reputation（名譽）。句意：欺騙顧客可能損害公司的名聲。\n其他選項：resolution（決心）；recreation（消遣）；repetition（重複）"
+},
+{
+"id": "V061",
+"word": "sympathy",
+"wid": 3940,
+"q": "We all felt deep ____ for the families who lost their homes in the earthquake.",
+"opts": [
+"species",
+"symbol",
+"sympathy",
+"status"
+],
+"ans": 2,
+"exp": "答案 sympathy（同情心）。句意：我們都對在地震中失去家園的家庭深感同情。\n其他選項：status（地位）；species（(生物分類)物種）；symbol（象徵）"
+},
+{
+"id": "V062",
+"word": "sympathy",
+"wid": 3940,
+"q": "Instead of showing ____, he laughed at his friend's mistake.",
+"opts": [
+"rhythm",
+"theme",
+"sympathy",
+"status"
+],
+"ans": 2,
+"exp": "答案 sympathy（同情心）。句意：他不但沒有表示同情，反而嘲笑朋友的錯誤。\n其他選項：status（地位）；theme（主題）；rhythm（節奏）"
+},
+{
+"id": "V063",
+"word": "tendency",
+"wid": 3946,
+"q": "She has a ____ to talk too much when she is nervous.",
+"opts": [
+"tension",
+"tendency",
+"theme",
+"tragedy"
+],
+"ans": 1,
+"exp": "答案 tendency（傾向）。句意：她緊張時有話太多的傾向。（have a tendency to V）\n其他選項：tension（緊張狀態）；theme（主題）；tragedy（悲劇）"
+},
+{
+"id": "V064",
+"word": "tendency",
+"wid": 3946,
+"q": "There is a growing ____ for young people to shop online rather than in stores.",
+"opts": [
+"technician",
+"tendency",
+"triumph",
+"terror"
+],
+"ans": 1,
+"exp": "答案 tendency（傾向）。句意：年輕人越來越傾向網購而非到店購物。\n其他選項：technician（技術人員）；terror（恐怖）；triumph（大勝利）"
+},
+{
+"id": "V065",
+"word": "privacy",
+"wid": 3772,
+"q": "Please knock before you enter my room. I need some ____.",
+"opts": [
+"publicity",
+"prosperity",
+"priority",
+"privacy"
+],
+"ans": 3,
+"exp": "答案 privacy（隱私）。句意：進我房間前請先敲門，我需要一點隱私。\n其他選項：priority（優先）；prosperity（興旺）；publicity（公眾的名聲 知名度）"
+},
+{
+"id": "V066",
+"word": "privacy",
+"wid": 3772,
+"q": "Posting photos of others online without asking may invade their ____.",
+"opts": [
+"penalty",
+"protein",
+"procedure",
+"privacy"
+],
+"ans": 3,
+"exp": "答案 privacy（隱私）。句意：未經同意把別人的照片貼上網可能侵犯他們的隱私。\n其他選項：protein（蛋白質）；procedure（程序）；penalty（處罰）"
+},
+{
+"id": "V067",
+"word": "recipe",
+"wid": 3811,
+"q": "My grandma's ____ for beef noodles has been passed down for three generations.",
+"opts": [
+"receipt",
+"reception",
+"recipe",
+"remedy"
+],
+"ans": 2,
+"exp": "答案 recipe（食譜）。句意：奶奶的牛肉麵食譜已經傳了三代。（receipt 收據，字形相近）\n其他選項：receipt（收據）；reception（接待）；remedy（治療）"
+},
+{
+"id": "V068",
+"word": "recipe",
+"wid": 3811,
+"q": "Follow the ____ carefully: add two eggs and bake for 30 minutes.",
+"opts": [
+"rhyme",
+"route",
+"recipe",
+"riddle"
+],
+"ans": 2,
+"exp": "答案 recipe（食譜）。句意：仔細照著食譜做：加兩顆蛋，烤三十分鐘。\n其他選項：riddle（謎語）；route（路線）；rhyme（韻腳）"
+},
+{
+"id": "V069",
+"word": "confidence",
+"wid": 3186,
+"q": "After months of practice, he finally had the ____ to sing in front of the whole school.",
+"opts": [
+"confidence",
+"conference",
+"conscience",
+"convenience"
+],
+"ans": 0,
+"exp": "答案 confidence（自信）。句意：經過幾個月練習，他終於有信心在全校面前唱歌。（四個字形相近）\n其他選項：conference（會議）；conscience（道義良知）；convenience（方便）"
+},
+{
+"id": "V070",
+"word": "confidence",
+"wid": 3186,
+"q": "The players lost ____ after they lost three games in a row.",
+"opts": [
+"confidence",
+"context",
+"convenience",
+"contrast"
+],
+"ans": 0,
+"exp": "答案 confidence（自信）。句意：連輸三場後，球員們失去了信心。\n其他選項：convenience（方便）；contrast（對比）；context（上下文）"
+},
+{
+"id": "V071",
+"word": "ambitious",
+"wid": 3042,
+"q": "She is very ____; she wants to start her own company before she turns thirty.",
+"opts": [
+"ambiguous",
+"ambitious",
+"artificial",
+"adequate"
+],
+"ans": 1,
+"exp": "答案 ambitious（有野心的）。句意：她很有抱負，想在三十歲前自己開公司。（ambiguous 模稜兩可的，字形相近）\n其他選項：ambiguous（含糊不清的）；adequate（足夠的）；artificial（人工的）"
+},
+{
+"id": "V072",
+"word": "ambitious",
+"wid": 3042,
+"q": "Building a bridge across the whole sea was an ____ plan that many thought impossible.",
+"opts": [
+"accidental",
+"annual",
+"apparent",
+"ambitious"
+],
+"ans": 3,
+"exp": "答案 ambitious（有野心的）。句意：建一座橫跨整片海的橋是個雄心勃勃的計畫，很多人認為不可能。\n其他選項：accidental（意外的）；annual（一年一次的 年度的）；apparent（明顯的）"
+},
+{
+"id": "V073",
+"word": "appropriate",
+"wid": 3057,
+"q": "Jeans and T-shirts are not ____ clothes for a wedding.",
+"opts": [
+"academic",
+"appropriate",
+"apparent",
+"ambitious"
+],
+"ans": 1,
+"exp": "答案 appropriate（適當的）。句意：牛仔褲和 T 恤不是適合婚禮的服裝。\n其他選項：apparent（明顯的）；academic（學術的）；ambitious（有野心的）"
+},
+{
+"id": "V074",
+"word": "appropriate",
+"wid": 3057,
+"q": "It is not ____ to use your phone during a job interview.",
+"opts": [
+"annual",
+"artificial",
+"appropriate",
+"absolute"
+],
+"ans": 2,
+"exp": "答案 appropriate（適當的）。句意：面試時用手機是不恰當的。\n其他選項：absolute（絕對的）；annual（一年一次的 年度的）；artificial（人工的）"
+},
+{
+"id": "V075",
+"word": "artificial",
+"wid": 3063,
+"q": "These flowers look real, but they are actually ____ ones made of plastic.",
+"opts": [
+"athletic",
+"ambitious",
+"artificial",
+"artistic"
+],
+"ans": 2,
+"exp": "答案 artificial（人工的）。句意：這些花看起來像真的，其實是塑膠做的人造花。\n其他選項：artistic（藝術的）；athletic（運動的）；ambitious（有野心的）"
+},
+{
+"id": "V076",
+"word": "artificial",
+"wid": 3063,
+"q": "Many people now use ____ intelligence to help them write and translate.",
+"opts": [
+"artistic",
+"annual",
+"academic",
+"artificial"
+],
+"ans": 3,
+"exp": "答案 artificial（人工的）。句意：現在很多人用人工智慧幫忙寫作和翻譯。\n其他選項：artistic（藝術的）；academic（學術的）；annual（一年一次的 年度的）"
+},
+{
+"id": "V077",
+"word": "clumsy",
+"wid": 3157,
+"q": "I'm so ____; I've dropped my phone three times today.",
+"opts": [
+"clumsy",
+"crunchy",
+"curious",
+"coarse"
+],
+"ans": 0,
+"exp": "答案 clumsy（笨拙的）。句意：我真笨手笨腳，今天手機已經掉了三次。\n其他選項：coarse（粗糙的）；crunchy（鬆脆的）；curious（好奇的）"
+},
+{
+"id": "V078",
+"word": "clumsy",
+"wid": 3157,
+"q": "The baby took a few ____ steps before falling down.",
+"opts": [
+"damp",
+"clumsy",
+"cunning",
+"coarse"
+],
+"ans": 1,
+"exp": "答案 clumsy（笨拙的）。句意：寶寶笨拙地走了幾步就跌倒了。\n其他選項：cunning（狡猾的）；coarse（粗糙的）；damp（潮溼的）"
+},
+{
+"id": "V079",
+"word": "enormous",
+"wid": 3358,
+"q": "Blue whales are ____ animals; they can grow up to 30 meters long.",
+"opts": [
+"elementary",
+"evident",
+"essential",
+"enormous"
+],
+"ans": 3,
+"exp": "答案 enormous（龐大的）。句意：藍鯨是巨大的動物，可以長到三十公尺。\n其他選項：elementary（基本的）；essential（必要的）；evident（明顯的）"
+},
+{
+"id": "V080",
+"word": "enormous",
+"wid": 3358,
+"q": "The new stadium was built at an ____ cost of five billion dollars.",
+"opts": [
+"electronic",
+"elegant",
+"enormous",
+"elementary"
+],
+"ans": 2,
+"exp": "答案 enormous（龐大的）。句意：新體育場花了五十億元的龐大費用建成。\n其他選項：elegant（雅緻的）；elementary（基本的）；electronic（電子的）"
+},
+{
+"id": "V081",
+"word": "essential",
+"wid": 3365,
+"q": "Water is ____ for all living things; without it, they would die.",
+"opts": [
+"eventual",
+"ethnic",
+"essential",
+"experimental"
+],
+"ans": 2,
+"exp": "答案 essential（必要的）。句意：水對所有生物都是不可或缺的，沒有水牠們會死。\n其他選項：eventual（最後的）；ethnic（種族的）；experimental（實驗性的）"
+},
+{
+"id": "V082",
+"word": "essential",
+"wid": 3365,
+"q": "Good communication is ____ to a happy family.",
+"opts": [
+"economic",
+"electric",
+"emotional",
+"essential"
+],
+"ans": 3,
+"exp": "答案 essential（必要的）。句意：良好的溝通對幸福家庭來說非常重要。\n其他選項：economic（經濟的）；electric（電子的）；emotional（感情上的）"
+},
+{
+"id": "V083",
+"word": "fragile",
+"wid": 3425,
+"q": "Be careful with that box; there are ____ glasses inside.",
+"opts": [
+"fragile",
+"faithful",
+"fluent",
+"fertile"
+],
+"ans": 0,
+"exp": "答案 fragile（易碎的）。句意：那個箱子小心拿，裡面有易碎的玻璃杯。\n其他選項：fertile（肥沃的）；fluent（流利的）；faithful（忠誠的）"
+},
+{
+"id": "V084",
+"word": "fragile",
+"wid": 3425,
+"q": "Coral reefs are ____ ecosystems that can be easily damaged by pollution.",
+"opts": [
+"faithful",
+"fierce",
+"fluent",
+"fragile"
+],
+"ans": 3,
+"exp": "答案 fragile（易碎的）。句意：珊瑚礁是脆弱的生態系，很容易被污染破壞。\n其他選項：fluent（流利的）；faithful（忠誠的）；fierce（猛烈的）"
+},
+{
+"id": "V085",
+"word": "grateful",
+"wid": 3466,
+"q": "I'm very ____ to my teacher for helping me prepare for the speech contest.",
+"opts": [
+"greedy",
+"grateful",
+"graceful",
+"guilty"
+],
+"ans": 1,
+"exp": "答案 grateful（感謝的）。句意：我很感謝老師幫我準備演講比賽。（be grateful to sb. for sth.；graceful 優雅的，字形相近）\n其他選項：graceful（優雅的）；guilty（有罪的）；greedy（貪婪的）"
+},
+{
+"id": "V086",
+"word": "grateful",
+"wid": 3466,
+"q": "She wrote a letter to the doctor to show how ____ she was for saving her life.",
+"opts": [
+"grateful",
+"glorious",
+"graceful",
+"gifted"
+],
+"ans": 0,
+"exp": "答案 grateful（感謝的）。句意：她寫信給醫生，表達對他救命之恩的感激。\n其他選項：graceful（優雅的）；gifted（有天資的）；glorious（光榮的）"
+},
+{
+"id": "V087",
+"word": "harsh",
+"wid": 3484,
+"q": "The ____ winter killed many of the young trees in the area.",
+"opts": [
+"harsh",
+"modest",
+"mild",
+"mere"
+],
+"ans": 0,
+"exp": "答案 harsh（苛刻的）。句意：嚴酷的冬天凍死了這一帶許多小樹。（mild 溫和的，與「凍死」矛盾）\n其他選項：mild（溫和的）；modest（謙虛的 審慎的）；mere（僅僅的）"
+},
+{
+"id": "V088",
+"word": "harsh",
+"wid": 3484,
+"q": "The coach's ____ words made some of the players cry.",
+"opts": [
+"oval",
+"harsh",
+"humid",
+"idle"
+],
+"ans": 1,
+"exp": "答案 harsh（苛刻的）。句意：教練嚴厲的話讓一些球員哭了。\n其他選項：humid（潮濕悶熱的）；idle（不做事的）；oval（橢圓形的）"
+},
+{
+"id": "V089",
+"word": "permanent",
+"wid": 3731,
+"q": "He moved to Canada and became a ____ resident there.",
+"opts": [
+"portable",
+"pessimistic",
+"permanent",
+"passive"
+],
+"ans": 2,
+"exp": "答案 permanent（永久的）。句意：他搬到加拿大，成為那裡的永久居民。\n其他選項：pessimistic（悲觀的）；portable（便於攜帶的）；passive（被動的）"
+},
+{
+"id": "V090",
+"word": "permanent",
+"wid": 3731,
+"q": "Smoking can cause ____ damage to your lungs.",
+"opts": [
+"permanent",
+"precise",
+"pregnant",
+"portable"
+],
+"ans": 0,
+"exp": "答案 permanent（永久的）。句意：抽菸可能對肺造成永久的傷害。\n其他選項：portable（便於攜帶的）；pregnant（懷孕的）；precise（精確的）"
+},
+{
+"id": "V091",
+"word": "reluctant",
+"wid": 3834,
+"q": "He was ____ to lend his new bike to his brother, because he was afraid it would get damaged.",
+"opts": [
+"respectable",
+"remarkable",
+"reluctant",
+"relevant"
+],
+"ans": 2,
+"exp": "答案 reluctant（不情願的）。句意：他不太願意把新腳踏車借給弟弟，怕被弄壞。（be reluctant to V）\n其他選項：relevant（有關的）；remarkable（非凡的）；respectable（值得尊敬的）"
+},
+{
+"id": "V092",
+"word": "reluctant",
+"wid": 3834,
+"q": "Many people are ____ to admit their mistakes.",
+"opts": [
+"realistic",
+"rural",
+"reluctant",
+"relevant"
+],
+"ans": 2,
+"exp": "答案 reluctant（不情願的）。句意：很多人不願承認自己的錯誤。\n其他選項：relevant（有關的）；rural（田園的）；realistic（現實的）"
+},
+{
+"id": "V093",
+"word": "severe",
+"wid": 3887,
+"q": "The town suffered ____ damage after the typhoon.",
+"opts": [
+"sincere",
+"severe",
+"secure",
+"splendid"
+],
+"ans": 1,
+"exp": "答案 severe（嚴重的）。句意：颱風過後，這個小鎮受到嚴重損害。\n其他選項：sincere（衷心的）；secure（確保）；splendid（有光彩的）"
+},
+{
+"id": "V094",
+"word": "severe",
+"wid": 3887,
+"q": "She had a ____ headache and had to leave school early.",
+"opts": [
+"stingy",
+"solar",
+"spiritual",
+"severe"
+],
+"ans": 3,
+"exp": "答案 severe（嚴重的）。句意：她頭痛得很嚴重，只好提早離開學校。\n其他選項：solar（太陽的）；spiritual（精神上的）；stingy（吝嗇的）"
+},
+{
+"id": "V095",
+"word": "urgent",
+"wid": 3980,
+"q": "This message is ____; please call the hospital right away.",
+"opts": [
+"visual",
+"vain",
+"urgent",
+"universal"
+],
+"ans": 2,
+"exp": "答案 urgent（緊急的）。句意：這是緊急訊息，請立刻打電話給醫院。\n其他選項：universal（全世界的）；visual（視力的）；vain（徒勞的）"
+},
+{
+"id": "V096",
+"word": "urgent",
+"wid": 3980,
+"q": "The flood victims are in ____ need of food and clean water.",
+"opts": [
+"vain",
+"visual",
+"urgent",
+"vast"
+],
+"ans": 2,
+"exp": "答案 urgent（緊急的）。句意：水災災民急需食物和乾淨的水。（in urgent need of 急需）\n其他選項：vast（浩瀚的）；vain（徒勞的）；visual（視力的）"
+},
+{
+"id": "V097",
+"word": "flexible",
+"wid": 3412,
+"q": "My work hours are ____, so I can start at 8 or 10 as I like.",
+"opts": [
+"flexible",
+"fierce",
+"fragile",
+"fertile"
+],
+"ans": 0,
+"exp": "答案 flexible（可彎曲的）。句意：我的上班時間很彈性，可以隨意選八點或十點開始。\n其他選項：fragile（易碎的）；fertile（肥沃的）；fierce（猛烈的）"
+},
+{
+"id": "V098",
+"word": "flexible",
+"wid": 3412,
+"q": "Yoga helps make your body more ____.",
+"opts": [
+"flexible",
+"fatal",
+"faithful",
+"fluent"
+],
+"ans": 0,
+"exp": "答案 flexible（可彎曲的）。句意：瑜伽讓身體更柔軟。\n其他選項：fluent（流利的）；fatal（致命的）；faithful（忠誠的）"
+},
+{
+"id": "V099",
+"word": "fluent",
+"wid": 3413,
+"q": "After living in Japan for five years, he became ____ in Japanese.",
+"opts": [
+"flexible",
+"furious",
+"faithful",
+"fluent"
+],
+"ans": 3,
+"exp": "答案 fluent（流利的）。句意：在日本住了五年後，他的日文變得很流利。\n其他選項：flexible（可彎曲的）；faithful（忠誠的）；furious（狂怒的）"
+},
+{
+"id": "V100",
+"word": "fluent",
+"wid": 3413,
+"q": "She speaks ____ English, so she was asked to be the tour guide.",
+"opts": [
+"fluent",
+"furious",
+"fortunate",
+"fatal"
+],
+"ans": 0,
+"exp": "答案 fluent（流利的）。句意：她英文說得很流利，所以被請去當導遊。\n其他選項：fortunate（幸運的）；furious（狂怒的）；fatal（致命的）"
+}
+],
+"pos": [
+{
+"id": "P001",
+"word": "abandon",
+"wid": 3007,
+"q": "The ____ (abandon) house at the end of the street has been empty for ten years.",
+"ans": [
+"abandoned"
+],
+"exp": "修飾名詞 house，用過去分詞當形容詞：被遺棄的、廢棄的。"
+},
+{
+"id": "P002",
+"word": "absorb",
+"wid": 3009,
+"q": "Dark clothes are good at the ____ (absorb) of heat.",
+"ans": [
+"absorption"
+],
+"exp": "the ___ of 中間要名詞：absorption 吸收（注意拼字 b→p）。"
+},
+{
+"id": "P003",
+"word": "accompany",
+"wid": 3016,
+"q": "The ____ (accompany) photos show what the town looked like 100 years ago.",
+"ans": [
+"accompanying"
+],
+"exp": "修飾 photos、表主動「隨附的」，用現在分詞 accompanying。"
+},
+{
+"id": "P004",
+"word": "adapt",
+"wid": 3024,
+"q": "The movie is an ____ (adapt) of a famous novel.",
+"ans": [
+"adaptation"
+],
+"exp": "an ___ of 要名詞：adaptation 改編（作品）。"
+},
+{
+"id": "P005",
+"word": "annoy",
+"wid": 3048,
+"q": "The noise from the construction site is really ____ (annoy).",
+"ans": [
+"annoying"
+],
+"exp": "主詞是 noise（事物，令人煩），用 annoying；人感到煩才用 annoyed。"
+},
+{
+"id": "P006",
+"word": "calculate",
+"wid": 3119,
+"q": "Her ____ (calculate) were correct, so the rocket landed safely.",
+"ans": [
+"calculations"
+],
+"exp": "所有格 Her 後接名詞，動詞 were 是複數 → calculations。"
+},
+{
+"id": "P007",
+"word": "concentrate",
+"wid": 3178,
+"q": "Playing on your phone while studying will hurt your ____ (concentrate).",
+"ans": [
+"concentration"
+],
+"exp": "your 後接名詞：concentration 專注力。"
+},
+{
+"id": "P008",
+"word": "consume",
+"wid": 3204,
+"q": "Energy ____ (consume) in the city rises sharply in summer.",
+"ans": [
+"consumption"
+],
+"exp": "Energy consumption 能源消耗（複合名詞）；注意拼字 consume→consumption。"
+},
+{
+"id": "P009",
+"word": "contribute",
+"wid": 3215,
+"q": "Thank you for your generous ____ (contribute) to the charity.",
+"ans": [
+"contribution"
+],
+"exp": "形容詞 generous 後接名詞：contribution 捐獻。"
+},
+{
+"id": "P010",
+"word": "convince",
+"wid": 3222,
+"q": "His argument was so ____ (convince) that everyone agreed with him.",
+"ans": [
+"convincing"
+],
+"exp": "so + 形容詞 + that；論點「令人信服的」用 convincing。"
+},
+{
+"id": "P011",
+"word": "cope",
+"wid": 3226,
+"q": "She has been ____ (cope) well since her father passed away.",
+"ans": [
+"coping"
+],
+"exp": "has been + V-ing（現在完成進行式）；cope 去 e 加 ing。"
+},
+{
+"id": "P012",
+"word": "deserve",
+"wid": 3278,
+"q": "She ____ (deserve) a prize for her bravery last year, but she didn't get one.",
+"ans": [
+"deserved"
+],
+"exp": "last year 表過去 → 過去式 deserved。"
+},
+{
+"id": "P013",
+"word": "distinguish",
+"wid": 3309,
+"q": "The old professor is a ____ (distinguish) scientist who has won many awards.",
+"ans": [
+"distinguished"
+],
+"exp": "distinguished 傑出的、著名的（形容詞）。"
+},
+{
+"id": "P014",
+"word": "exaggerate",
+"wid": 3374,
+"q": "Saying that the line was a mile long is an ____ (exaggerate).",
+"ans": [
+"exaggeration"
+],
+"exp": "an ___ 要名詞：exaggeration 誇張（的說法）。"
+},
+{
+"id": "P015",
+"word": "identify",
+"wid": 3508,
+"q": "You need to show some ____ (identify) before you can board the plane.",
+"ans": [
+"identification",
+"ID"
+],
+"exp": "show some ___ 要名詞：identification 身分證明（亦可寫 ID）。"
+},
+{
+"id": "P016",
+"word": "imitate",
+"wid": 3518,
+"q": "This bag is not real leather; it's a cheap ____ (imitate).",
+"ans": [
+"imitation"
+],
+"exp": "a cheap ___ 要名詞：imitation 仿冒品。"
+},
+{
+"id": "P017",
+"word": "inspire",
+"wid": 3544,
+"q": "The beautiful lake was the ____ (inspire) for his famous song.",
+"ans": [
+"inspiration"
+],
+"exp": "the ___ for 要名詞：inspiration 靈感來源。"
+},
+{
+"id": "P018",
+"word": "predict",
+"wid": 3761,
+"q": "Experts made a ____ (predict) that housing prices would fall.",
+"ans": [
+"prediction"
+],
+"exp": "make a prediction 做出預測。"
+},
+{
+"id": "P019",
+"word": "anxiety",
+"wid": 3050,
+"q": "She felt ____ (anxiety) while waiting for her test results.",
+"ans": [
+"anxious"
+],
+"exp": "feel + 形容詞：anxious 焦慮的。"
+},
+{
+"id": "P020",
+"word": "convince",
+"wid": 3222,
+"q": "I'm ____ (convince) that she is telling the truth.",
+"ans": [
+"convinced"
+],
+"exp": "人「確信的」用過去分詞 convinced（be convinced that…）；convincing 是「令人信服的」。"
+},
+{
+"id": "P021",
+"word": "predict",
+"wid": 3761,
+"q": "The weather in the mountains is ____ (predict); it can change within minutes.",
+"ans": [
+"unpredictable"
+],
+"exp": "be 動詞後要形容詞，「難以預測的」用否定字首 un- + predict + -able。"
+},
+{
+"id": "P022",
+"word": "annoy",
+"wid": 3048,
+"q": "To his ____ (annoy), the bus left just as he arrived at the stop.",
+"ans": [
+"annoyance"
+],
+"exp": "To one's + 名詞（令某人…的是）：annoyance 惱怒。"
+},
+{
+"id": "P023",
+"word": "identify",
+"wid": 3508,
+"q": "The police are still trying to find out the ____ (identify) of the thief.",
+"ans": [
+"identity"
+],
+"exp": "the ___ of 要名詞：identity 身分。"
+},
+{
+"id": "P024",
+"word": "consequence",
+"wid": 3192,
+"q": "He skipped class many times and, ____ (consequence), failed the course.",
+"ans": [
+"consequently"
+],
+"exp": "插入在兩個動作之間，修飾全句要副詞：consequently 因此。"
+},
+{
+"id": "P025",
+"word": "consume",
+"wid": 3204,
+"q": "____ (consume) are buying more and more products online.",
+"ans": [
+"Consumers",
+"consumers"
+],
+"exp": "主詞要名詞、動詞 are 是複數：Consumers 消費者。"
+},
+{
+"id": "P026",
+"word": "evidence",
+"wid": 3372,
+"q": "It is ____ (evidence) that he has been crying; his eyes are red.",
+"ans": [
+"evident"
+],
+"exp": "It is + 形容詞 + that：evident 明顯的。"
+},
+{
+"id": "P027",
+"word": "sympathy",
+"wid": 3940,
+"q": "I ____ (sympathy) with you; losing a pet is really hard.",
+"ans": [
+"sympathize",
+"sympathise"
+],
+"exp": "主詞 I 後缺動詞：sympathize with 同情、體諒。"
+},
+{
+"id": "P028",
+"word": "grateful",
+"wid": 3466,
+"q": "She smiled ____ (grateful) at the nurse who had taken care of her.",
+"ans": [
+"gratefully"
+],
+"exp": "修飾動詞 smiled 要副詞：gratefully 感激地。"
+},
+{
+"id": "P029",
+"word": "harsh",
+"wid": 3484,
+"q": "The ____ (harsh) of his words hurt her feelings.",
+"ans": [
+"harshness"
+],
+"exp": "the ___ of 要名詞：harshness 嚴厲、刺耳。"
+},
+{
+"id": "P030",
+"word": "privacy",
+"wid": 3772,
+"q": "Can I speak to you ____ (privacy) after class?",
+"ans": [
+"privately"
+],
+"exp": "修飾動詞 speak 要副詞：privately 私下地。"
+},
+{
+"id": "P031",
+"word": "sympathy",
+"wid": 3940,
+"q": "She was very ____ (sympathy) when I told her about my problems.",
+"ans": [
+"sympathetic"
+],
+"exp": "was very + 形容詞：sympathetic 有同情心的。"
+},
+{
+"id": "P032",
+"word": "tendency",
+"wid": 3946,
+"q": "Prices ____ (tendency) to rise before Chinese New Year.",
+"ans": [
+"tend"
+],
+"exp": "主詞 Prices 後缺動詞，現在式複數：tend to V 往往會。"
+},
+{
+"id": "P033",
+"word": "privacy",
+"wid": 3772,
+"q": "This is a ____ (privacy) conversation, so please don't listen.",
+"ans": [
+"private"
+],
+"exp": "修飾 conversation 要形容詞：private 私人的。"
+},
+{
+"id": "P034",
+"word": "confidence",
+"wid": 3186,
+"q": "He answered all the interviewer's questions ____ (confidence).",
+"ans": [
+"confidently"
+],
+"exp": "修飾動詞 answered 要副詞：confidently 有自信地。"
+},
+{
+"id": "P035",
+"word": "confidence",
+"wid": 3186,
+"q": "She looked calm and ____ (confidence) during the interview.",
+"ans": [
+"confident"
+],
+"exp": "and 連接兩個形容詞（calm and ___）：confident 有自信的。"
+},
+{
+"id": "P036",
+"word": "ambitious",
+"wid": 3042,
+"q": "His ____ (ambitious) is to become a famous chef.",
+"ans": [
+"ambition"
+],
+"exp": "His 後接名詞當主詞：ambition 志向、抱負。"
+},
+{
+"id": "P037",
+"word": "appropriate",
+"wid": 3057,
+"q": "Please dress ____ (appropriate) for the ceremony.",
+"ans": [
+"appropriately"
+],
+"exp": "修飾動詞 dress 要副詞：appropriately 適當地。"
+},
+{
+"id": "P038",
+"word": "artificial",
+"wid": 3063,
+"q": "The juice is ____ (artificial) colored.",
+"ans": [
+"artificially"
+],
+"exp": "修飾形容詞 colored 要副詞：artificially 人工地。"
+},
+{
+"id": "P039",
+"word": "clumsy",
+"wid": 3157,
+"q": "He ____ (clumsy) knocked over the vase.",
+"ans": [
+"clumsily"
+],
+"exp": "修飾動詞 knocked 要副詞：clumsily（y→i 加 ly）。"
+},
+{
+"id": "P040",
+"word": "enormous",
+"wid": 3358,
+"q": "The movie was ____ (enormous) popular among teenagers.",
+"ans": [
+"enormously"
+],
+"exp": "修飾形容詞 popular 要副詞：enormously 非常地。"
+},
+{
+"id": "P041",
+"word": "essential",
+"wid": 3365,
+"q": "The new plan is ____ (essential) the same as last year's.",
+"ans": [
+"essentially"
+],
+"exp": "修飾 the same 要副詞：essentially 本質上、基本上。"
+},
+{
+"id": "P042",
+"word": "urgent",
+"wid": 3980,
+"q": "The hospital ____ (urgent) needs blood donors after the accident.",
+"ans": [
+"urgently"
+],
+"exp": "修飾動詞 needs 要副詞：urgently 迫切地。"
+},
+{
+"id": "P043",
+"word": "grateful",
+"wid": 3466,
+"q": "She expressed her ____ (grateful) to everyone who helped her.",
+"ans": [
+"gratitude"
+],
+"exp": "her 後接名詞：gratitude 感激（第4級字，注意不是 gratefulness 的拼法）。"
+},
+{
+"id": "P044",
+"word": "harsh",
+"wid": 3484,
+"q": "The teacher spoke ____ (harsh) to the students who cheated.",
+"ans": [
+"harshly"
+],
+"exp": "修飾動詞 spoke 要副詞：harshly 嚴厲地。"
+},
+{
+"id": "P045",
+"word": "permanent",
+"wid": 3731,
+"q": "He decided to live in Tainan ____ (permanent).",
+"ans": [
+"permanently"
+],
+"exp": "修飾動詞 live 要副詞：permanently 永久地。"
+},
+{
+"id": "P046",
+"word": "reluctant",
+"wid": 3834,
+"q": "His ____ (reluctant) to speak in public made the job interview difficult.",
+"ans": [
+"reluctance"
+],
+"exp": "His 後接名詞當主詞：reluctance 不情願。"
+},
+{
+"id": "P047",
+"word": "severe",
+"wid": 3887,
+"q": "The village was ____ (severe) damaged by the flood.",
+"ans": [
+"severely"
+],
+"exp": "修飾過去分詞 damaged 要副詞：severely 嚴重地。"
+},
+{
+"id": "P048",
+"word": "urgent",
+"wid": 3980,
+"q": "There was a sense of ____ (urgent) in his voice.",
+"ans": [
+"urgency"
+],
+"exp": "a sense of + 名詞：urgency 緊急。"
+},
+{
+"id": "P049",
+"word": "flexible",
+"wid": 3412,
+"q": "Working from home gives employees more ____ (flexible).",
+"ans": [
+"flexibility"
+],
+"exp": "more + 名詞（gives sb. more ___）：flexibility 彈性。"
+},
+{
+"id": "P050",
+"word": "fluent",
+"wid": 3413,
+"q": "Her ____ (fluent) in English helped her get the job.",
+"ans": [
+"fluency"
+],
+"exp": "Her 後接名詞當主詞：fluency 流利。"
+}
+],
+"cloze": [
+{
+"id": "C01",
+"text": "When Amy moved to a new school in Taipei, she felt a great deal of __1__. Everything was different, and at first she found it hard to __2__ to her new life. Her classmates, however, were friendly and full of __3__ for her situation. With their help, she slowly gained the __4__ to join the school band, and now she plays the drums at every school event.",
+"opts": [
+"abandon",
+"adapt",
+"anxiety",
+"confidence",
+"consequence",
+"sympathy"
+],
+"ans": [
+2,
+1,
+5,
+3
+],
+"exp": "1. felt a great deal of + 名詞，後文說一切都不同→焦慮 anxiety（confidence 與後文矛盾）。\n2. to + 原形動詞，adapt to 適應（abandon 無 to 的用法且語意不合）。\n3. full of sympathy for 對…充滿同情。\n4. gain the confidence to V 有信心去做。\n干擾項：abandon 放棄、consequence 後果。",
+"wids": [
+3007,
+3024,
+3050,
+3186,
+3192,
+3940
+]
+},
+{
+"id": "C02",
+"text": "My grandmother's beef noodle soup has an excellent __1__ in our neighborhood; people line up outside her small shop every morning. She has never written down the __2__, but she remembers exactly how much of each __3__ to use. The most __4__ step, she says, is cooking the soup slowly for eight hours.",
+"opts": [
+"essential",
+"ingredient",
+"obstacle",
+"recipe",
+"reluctant",
+"reputation"
+],
+"ans": [
+5,
+3,
+1,
+0
+],
+"exp": "1. 大家排隊→名聲好 reputation。\n2. write down the recipe 把食譜寫下來。\n3. each + 單數名詞，how much of each ingredient 每種材料用多少。\n4. The most + 形容詞 + step：最重要的 essential（reluctant 不能形容步驟）。\n干擾項：obstacle 障礙、reluctant 不情願的。",
+"wids": [
+3365,
+3536,
+3688,
+3811,
+3834,
+3841
+]
+},
+{
+"id": "C03",
+"text": "Scientists have found strong __1__ that the Earth is getting warmer. They __2__ that sea levels could rise by one meter by 2100. If this happens, the __3__ will be serious: many coastal cities may be flooded. To reduce this risk, everyone can __4__ by saving energy in daily life.",
+"opts": [
+"consequences",
+"consume",
+"contribute",
+"evidence",
+"predict",
+"tendency"
+],
+"ans": [
+3,
+4,
+0,
+2
+],
+"exp": "1. strong evidence that… 有力證據顯示。\n2. They + 動詞 + that 子句：predict 預測（consume 不接 that 子句）。\n3. the consequences will be serious 後果會很嚴重。\n4. can + 原形動詞，contribute 出一份力（consume 消耗，與省能源矛盾）。\n干擾項：consume 消耗、tendency 傾向。",
+"wids": [
+3192,
+3204,
+3215,
+3372,
+3761,
+3946
+]
+}
+]
+}
