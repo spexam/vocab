@@ -124,7 +124,8 @@ function inputView() {
     </div>
     <form data-submit="addWord" class="row"><input name="w" class="big-input" placeholder="打一個英文字，按 Enter" autocomplete="off" spellcheck="false" autocapitalize="off" autofocus><button class="btn">加入</button></form>
     ${m ? `<div class="msg ${m.kind}">${m.html}</div>` : ''}
-    ${m && m.kind === 'custom' ? `<form data-submit="addCustom" class="row"><input type="hidden" name="w" value="${esc(m.word)}"><input name="zh" placeholder="中文意思（必填）" required><input name="pos" placeholder="詞性，例如 n." style="width:120px"><button class="btn">加成自訂字</button></form>` : ''}
+    ${m && m.kind === 'custom' ? `<form data-submit="addCustom" class="row"><input type="hidden" name="w" value="${esc(m.word)}"><input name="zh" placeholder="中文意思（必填）" value="${esc(m.look ? m.look.zh : '')}" required><input name="pos" placeholder="詞性，例如 n." value="${esc(m.look ? m.look.pos : '')}" style="width:120px"><button class="btn">${m.look ? '確認加入' : '加成自訂字'}</button></form>
+      ${m.look && m.look.ex ? `<div class="muted">例句：${esc(m.look.ex)}<br>${esc(m.look.exZh)}</div>` : ''}` : ''}
     ${tn.length < tgt ? `<div class="row"><button class="btn ghost" data-act="autoFill">${examActive() ? '從待學字補入' : `今天學校沒教那麼多：自動補滿 ${tgt - tn.length} 個（${qd.length ? '先用待學字，再' : ''}依第 4→3→5 級）`}</button></div>` : ''}
     ${qd.length ? `<div class="muted">另有 ${qd.length} 個字排在「待學」，之後幾天會先用它們補。</div>` : ''}
     <div class="lbl">今天的新字</div>
@@ -145,7 +146,12 @@ function resultMsg(r, wid, extra = '') {
 function addLessonItem(it, tag) {
   if (it.wid) return { r: addNewWord(it.wid, 'school', tag), wid: it.wid };
   const wid = 'c-' + it.w.toLowerCase();
-  return { r: addNewWord(wid, 'custom', tag, { word: it.w, zh: it.zh, pos: it.pos, lv: it.lv || 0, note: it.root ? `字根 ${it.root} 在詞彙表裡` : '詞彙表外的字' }), wid };
+  const r = addNewWord(wid, 'custom', tag, { word: it.w, zh: it.zh, pos: it.pos, lv: it.lv || 0, note: it.root ? `字根 ${it.root} 在詞彙表裡` : '詞彙表外的字' });
+  if (!r.err && !DEMO && !DB.progress[wid].ex1) {
+    // 課本表外字有中文但沒例句：背景補一個例句
+    call('lookup', { word: it.w, exampleOnly: true }).then(res => { const e = res.entry || {}; if (e.ex && DB.progress[wid]) { patchP(wid, { ex1: e.ex, ex1zh: e.exZh || '', ipa: e.ipa || '' }); render(); } }).catch(() => {});
+  }
+  return { r, wid };
 }
 
 /* ---------- 背誦練習與小測驗 ---------- */
@@ -420,6 +426,7 @@ function parentView() {
     ${days.map(d => { const x = dayRow(d); const nw = todayNew(d).length; return `<tr><td>${mdw(d)}</td><td>${nw || '—'}</td><td>${x.quizTotal ? x.quizScore + '/' + x.quizTotal : '—'}</td><td>${x.reviewTotal ? x.reviewRight + '/' + x.reviewTotal : (x.reviewDone ? '無到期' : '—')}</td><td>${x.diagTotal ? x.diagRight + '/' + x.diagTotal : '—'}</td><td>${x.completed ? '✓' : ''}</td></tr>`; }).join('')}</tbody></table>
     <div class="lbl">驗收與補考</div>
     ${a.length ? `<table class="tbl"><thead><tr><th>次別</th><th>日期</th><th>拼寫</th><th>題組</th><th>結果</th></tr></thead><tbody>${a.map((x, i) => `<tr><td>${KIND[i]}</td><td>${mdw(x.date)}</td><td>${x.spellScore}/${x.spellTotal}</td><td>${x.mcScore}/${x.mcTotal}</td><td>${x.passed ? '過關' : '沒過'}</td></tr>`).join('')}</tbody></table>` : '<div class="muted">這週還沒有驗收紀錄。</div>'}
+    ${autoWordsHtml()}
     <div class="lbl">這週錯字（最後一次驗收）${r === 'failed' ? '· 已排入下週' : ''}</div><div class="chips">${wrong.map(w => `<span class="chip" title="${esc(getWord(w).zh)}">${esc(getWord(w).w)} <small>${esc(getWord(w).zh)}</small></span>`).join('') || '<span class="muted">沒有</span>'}</div>`;
   const right = `<div class="lbl">整體進度</div>
     <div>學習中 <b>${st.learning}</b> 字 · 診斷答對 <b>${st.known}</b> 字</div>
@@ -435,6 +442,15 @@ function parentView() {
     <div>${e && e.from ? `${esc(tagLabel(e.from))} – ${esc(tagLabel(e.to))}，${mdw(e.date)}${examActive() ? '' : '（已結束）'}` : '沒有設定'}</div>
     <div class="note">家長帳號只能查看。密碼可在 Google 試算表的「帳號」工作表修改。</div>`;
   return { main, right };
+}
+
+function autoWordsHtml() {
+  const list = rows().filter(p => /^自動查詢/.test(p.note || '') && p.status !== 'removed').sort((a, b) => (a.note > b.note ? -1 : 1));
+  if (!list.length) return '';
+  return `<div class="lbl">自動查詢的字（網路查的中文，請確認；改好按儲存）</div>
+    <table class="tbl"><tbody>${list.map(p => `<tr><td><b>${esc(p.word)}</b><div class="muted">${esc(p.pos)}</div></td>
+      <td><form data-submit="fixZh" class="row nowrap"><input type="hidden" name="wid" value="${esc(p.wid)}"><input name="zh" value="${esc(p.zh)}" style="width:180px"><button class="btn ghost">${p.note === '自動查詢（家長已確認）' ? '已確認 ✓' : '儲存'}</button></form></td>
+      <td class="muted">${esc(p.ex1 || '')}${p.ex1zh ? '<br>' + esc(p.ex1zh) : ''}</td></tr>`).join('')}</tbody></table>`;
 }
 
 /* ---------- 主畫面 ---------- */
@@ -465,7 +481,7 @@ const ACT = {
   async reload() { Object.keys(DB).forEach(k => DB[k] = {}); await loadData(); toast('已更新'); },
   setBook(v) { setSetting('lastBook', v); const ls = bookLessons(v); if (!ls.includes(DB.settings.lastLesson)) setSetting('lastLesson', ls[0]); S.inputMsg = null; render(); },
   setLesson(v) { setSetting('lastLesson', v); S.inputMsg = null; render(); },
-  addWord(fd) {
+  async addWord(fd) {
     const t = String(fd.get('w') || '').trim(); if (!t) return;
     const tag = lessonTag(); const block = examBlock(tag); if (block) { S.inputMsg = { kind: 'warn', html: esc(block) }; return render(); }
     const b = String(DB.settings.lastBook || '1'), l = DB.settings.lastLesson || 'L1';
@@ -478,13 +494,23 @@ const ACT = {
       const o = W[wid];
       const note = (o.w.toLowerCase() !== t.toLowerCase() ? `（你打的 ${esc(t)} 對到詞彙表的 ${esc(o.raw)}）` : '') + (lessonList ? '<br><small>這個字不在本課字表裡，請確認課別。</small>' : '');
       S.inputMsg = resultMsg(r, wid, note);
-    } else S.inputMsg = { kind: 'custom', word: t, html: `詞彙表裡找不到「<b>${esc(t)}</b>」。如果確定是課本的字，可以填中文加成自訂字；若是打錯字，請重打。` };
+    } else if (DEMO) S.inputMsg = { kind: 'custom', word: t, html: `詞彙表裡找不到「<b>${esc(t)}</b>」。如果確定是課本的字，可以填中文加成自訂字；若是打錯字，請重打。` };
+    else {
+      S.inputMsg = { kind: 'warn', html: `詞彙表和課本字表都找不到「<b>${esc(t)}</b>」，正在上網查…` }; render();
+      try {
+        const r = await call('lookup', { word: t });
+        const e = r.entry || {};
+        S.inputMsg = { kind: 'custom', word: t, look: e, html: e.zh ? `「<b>${esc(t)}</b>」不在詞彙表裡，網路查到：<b>${esc(e.pos)} ${esc(e.zh)}</b>。中文可以先改再加入（打錯字的話請重打）。` : `查不到「<b>${esc(t)}</b>」，可能打錯字了。確定是課本的字的話，請自己填中文。` };
+      } catch (err) { S.inputMsg = { kind: 'custom', word: t, html: `網路查詢失敗（${esc(err.message)}），請自己填中文。` }; }
+    }
     render();
   },
   addCustom(fd) {
     const w = String(fd.get('w')).trim(), zh = String(fd.get('zh')).trim(); if (!w || !zh) return;
     const wid = 'c-' + w.toLowerCase();
-    const r = addNewWord(wid, 'custom', lessonTag(), { word: w, zh, pos: String(fd.get('pos') || '').trim(), note: '自訂字（詞彙表外）' });
+    const look = S.inputMsg && S.inputMsg.look;
+    const r = addNewWord(wid, 'custom', lessonTag(), { word: w, zh, pos: String(fd.get('pos') || '').trim(), note: look && look.zh ? '自動查詢（待家長確認）' : '自訂字（詞彙表外）' });
+    if (!r.err && look) patchP(wid, { ex1: look.ex || '', ex1zh: look.exZh || '', ipa: look.ipa || '' });
     S.inputMsg = resultMsg(r, wid); render();
   },
   addLesson(i) {
@@ -605,6 +631,11 @@ const ACT = {
   cancelSubmit() { S.confirmSubmit = false; render(); },
   closeResult() { S.test = null; render(); },
   parentWeek(v) { S.parentWeek = v; render(); },
+  async fixZh(fd) {
+    const wid = fd.get('wid'), zh = String(fd.get('zh')).trim(); if (!zh) return;
+    try { await call('save', { data: { progress: [{ wid, zh, note: '自動查詢（家長已確認）' }] } }); Object.assign(DB.progress[wid], { zh, note: '自動查詢（家長已確認）' }); toast('已儲存'); render(); }
+    catch (e) { toast('儲存失敗：' + e.message); }
+  },
   async setCheckDow(v) {
     try { await call('save', { data: { settings: { checkDow: String(v) } } }); DB.settings.checkDow = String(v); toast('預設驗收日已改成每週' + WD[+v]); }
     catch (e) { toast('儲存失敗：' + e.message); }

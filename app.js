@@ -82,7 +82,7 @@ function getWord(wid) {
   if (W[wid]) return W[wid];
   const p = DB.progress[wid] || {};
   const w = p.word || String(wid).replace(/^c-/, '');
-  return { id: wid, w, zh: p.zh || '', pos: p.pos || '', lv: num(p.lv), ipa: '', forms: '', formsZh: '', ex1: '', ex1zh: '', ex2: '', ex2zh: '', answers: [w.toLowerCase()], custom: true, note: p.note || '' };
+  return { id: wid, w, zh: p.zh || '', pos: p.pos || '', lv: num(p.lv), ipa: p.ipa || '', forms: '', formsZh: '', ex1: p.ex1 || '', ex1zh: p.ex1zh || '', ex2: '', ex2zh: '', answers: [w.toLowerCase()], custom: true, note: p.note || '' };
 }
 function bookLessons(b) { const bk = TB.books[b]; return bk ? LESSON_ORDER.filter(l => bk[l]) : LESSON_ORDER.filter(l => /^L/.test(l)); }
 
@@ -122,7 +122,7 @@ function demoCall(action, extra) {
   return Promise.reject(new Error('unknown'));
 }
 
-function parentOnlyCheckDow(d) { return d && Object.keys(d).join() === 'settings' && Object.keys(d.settings).join() === 'checkDow'; }
+function parentOnlyCheckDow(d) { return d && Object.keys(d).every(k => k === 'settings' || k === 'progress') && Object.keys(d.settings || {}).every(k => k === 'checkDow') && (d.progress || []).every(r => /^c-/.test(r.wid) && Object.keys(r).every(k => ['wid', 'zh', 'note'].includes(k))); }
 function ingest(data) {
   (data.progress || []).forEach(r => {
     r.wid = String(r.wid); ['lv', 'box', 'right', 'wrong', 'ord'].forEach(k => r[k] = num(r[k]));
