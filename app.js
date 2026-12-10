@@ -5,7 +5,7 @@ const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.API_URL;
 const INTERVALS = [1, 1, 3, 7, 14, 30, 90, 180]; // 依 box 的複習間隔（天）：隔天、3 天、1 週、2 週、1 個月、3 個月、6 個月
 const DIAG_OK_BOX = 4; // 診斷答對：14 天後再出，之後 1、3、6 個月
-const DAILY_TARGET = 12;
+const DAILY_TARGET = 20;
 const DIAG_PER_DAY = 5;
 const DIAG_SESSION = 20;
 const PASS_SPELL = 8, PASS_MC = 16;
