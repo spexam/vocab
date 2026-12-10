@@ -10,7 +10,7 @@ function toast(msg) { S.toast = msg; render(); clearTimeout(toast.t); toast.t = 
 /* ---------- 共用區塊 ---------- */
 function header() {
   const nav = AUTH.role === 'child'
-    ? [['home', '今日'], ['input', '輸入新字'], ['practice', '練習'], ['review', '複習'], ['diag', '診斷測驗'], ['exam', '段考設定'], ['test', '週六驗收']]
+    ? [['home', '今日'], ['input', '輸入新字'], ['practice', '練習'], ['review', '複習'], ['diag', '診斷測驗'], ['exam', '段考設定'], ['test', '每週驗收']]
     : [['parent', '家長週報']];
   const e = examActive();
   const pill = e ? `<button class="pill" data-act="go" data-arg="exam">段考模式：${esc(tagLabel(e.from))}–${esc(tagLabel(e.to))}，剩 ${diffDays(today(), e.date)} 天</button>` : '';
@@ -57,7 +57,7 @@ function tasksPanel() {
     { title: '複習到期字', sub: d.reviewDone ? `完成 · 答對 ${d.reviewRight}/${d.reviewTotal}` : `${due} 個${dl ? ' · 含診斷字 ' + dl : ''}`, done: !!d.reviewDone, go: 'review' }
   ];
   const wk = activeCheckWeek();
-  if (wk) { const r = weekResult(wk); items.push({ title: '週六驗收', sub: r === 'passed' ? '已過關' : attempts(wk).length ? '待補考' : '可以開始', done: r === 'passed', go: 'test' }); }
+  if (wk) { const r = weekResult(wk); items.push({ title: '每週驗收', sub: r === 'passed' ? '已過關' : attempts(wk).length ? '待補考' : today() === addDays(wk, 7) ? '今天是驗收日' : today() < addDays(wk, 7) ? '可以提早考' : '還沒考，最晚 ' + md(addDays(wk, 13)), done: r === 'passed', go: 'test' }); }
   return `<div class="lbl pad">今日任務 · ${mdw(today())}</div>
     ${items.map((t, i) => `<button class="task ${S.screen === t.go ? 'on' : ''}" data-act="go" data-arg="${t.go}"><span class="num ${t.done ? 'done' : ''}">${t.done ? '✓' : i + 1}</span><span><b>${t.title}</b><small>${esc(t.sub)}</small></span></button>`).join('')}
     ${['practice', 'review', 'diag'].includes(S.screen) ? '' : `<div class="lbl pad" style="margin-top:12px">今天的 ${tn.length} 個字</div>
@@ -81,7 +81,7 @@ function loginView() {
 function homeView() {
   const st = stats(), wk = weekOf(today());
   const days = [...Array(7)].map((_, i) => addDays(wk, i));
-  const nextSat = addDays(wk, 6);
+  const defDay = addDays(wk, 7);
   const cw = activeCheckWeek();
   const main = `<h2>今天 ${mdw(today())}</h2>
     <div class="kpis">
@@ -96,11 +96,11 @@ function homeView() {
       <button class="btn" data-act="go" data-arg="input">1. 輸入今天的新字</button>
       <button class="btn" data-act="go" data-arg="practice">2–3. 背誦與小測驗</button>
       <button class="btn" data-act="go" data-arg="review">4. 複習</button>
-      ${cw ? `<button class="btn dark" data-act="go" data-arg="test">週六驗收</button>` : ''}
+      ${cw ? `<button class="btn dark" data-act="go" data-arg="test">每週驗收</button>` : ''}
     </div>`;
   const right = `<div class="lbl">本週</div>
     <div class="week">${days.map(d => `<div class="day ${dayRow(d).completed ? 'done' : ''} ${d === today() ? 'today' : ''}"><small>${WD[dow(d)]}</small>${md(d)}</div>`).join('')}</div>
-    <div class="lbl">週六驗收</div><div>${cw ? (weekResult(cw) === 'passed' ? '這週已過關 🎉' : '已開放，去「週六驗收」') : `${mdw(nextSat)} 開放`}</div>
+    <div class="lbl">每週驗收</div><div>${cw ? (weekResult(cw) === 'passed' ? '這週已過關 🎉' : (today() >= addDays(cw, 7) ? '今天可以考，去「每週驗收」' : '今天可以提早考，或等到 ' + mdw(addDays(cw, 7)))) : `預設 ${mdw(defDay)}（最早 ${md(addDays(wk, 6))} 可以提早考）`}</div>
     <div class="lbl">段考</div><div>${examActive() ? esc(tagLabel(DB.settings.exam.from)) + ' – ' + esc(tagLabel(DB.settings.exam.to)) + '，' + md(DB.settings.exam.date) + ' 考' : '沒有設定（到「段考設定」設定範圍）'}</div>
     ${newTarget() < DAILY_TARGET ? '<div class="note warn">上週驗收沒過，這週每天新字減半（6 個），先把錯字複習好。</div>' : ''}`;
   return { main, right };
@@ -189,7 +189,7 @@ function practiceView() {
     const front = showEn ? `<div class="card-big">${esc(o.w)}</div>` : `<div class="card-zh">${esc(o.zh)}</div><div class="muted">${esc(o.pos)}</div>`;
     const ans = showEn ? `<span class="muted">${esc(o.pos)}</span> ${esc(o.zh)}` : `<b>${esc(o.w)}</b>`;
     stage = `<div class="stage fixed card ${P.flipAnim ? 'flip-in' : ''}">
-      <div class="seg small">${[['en', '顯示英文'], ['zh', '顯示中文']].map(([k, t]) => `<button class="${(P.show || 'zh') === k ? 'on' : ''}" data-act="cardShow" data-arg="${k}">${t}</button>`).join('')}</div>
+      <div class="segctl ${P.segAnim ? 'anim' : ''}" role="radiogroup" aria-label="卡片正面" data-v="${P.show || 'zh'}"><span class="thumb"></span>${[['zh', '顯示中文'], ['en', '顯示英文']].map(([k, t]) => `<button role="radio" aria-checked="${(P.show || 'zh') === k}" data-act="cardShow" data-arg="${k}">${t}</button>`).join('')}</div>
       <div class="card-front">${front}</div>
       <div class="reveal"><span class="reveal-hint">滑鼠移上來（平板長按）看答案</span><span class="reveal-ans">${ans}</span></div>
       <div class="row">${nav}${navR}</div></div>`;
@@ -209,7 +209,7 @@ function practiceView() {
     }
     right = P.phase === 'look' ? wordPanel(p.wid, { foot: '按「遮起來」之後，這一欄會變淡、遮住拼法。' }) : P.phase === 'type' ? maskedPanel(p.wid) : wordPanel(p.wid);
   }
-  P.flipAnim = false;
+  P.flipAnim = false; P.segAnim = false;
   const main = `<div class="row between"><div class="muted">背誦練習 · 第 ${P.i + 1} / ${n} 個字</div>${flipBtn}</div>
     ${dots(n, P.i, new Set(), 'pracGo')}
     ${stage}
@@ -316,7 +316,7 @@ function examView() {
     ${inRangeHtml}` };
 }
 
-/* ---------- 週六驗收 ---------- */
+/* ---------- 每週驗收 ---------- */
 function loadDraft() { const d = parseJSON(localStorage.getItem('vocab-paper'), null); return d; }
 function saveDraft() { if (S.test && !S.test.result) localStorage.setItem('vocab-paper', JSON.stringify({ wk: S.test.wk, kind: S.test.kind, paper: S.test.paper, ans: S.test.ans, stage: S.test.stage || 'spell' })); }
 function testView() {
@@ -326,12 +326,13 @@ function testView() {
   if (S.test && S.test.wk === wk) return paperView(S.test);
   const hist = testHistory();
   if (!wk) {
-    const sat = addDays(weekOf(today()), 6);
-    return { main: `<h2>週六驗收</h2><div class="msg">這週的驗收在 ${mdw(sat)} 開放。範圍是這週（${md(weekOf(today()))}–${md(sat)}）學的新字。</div>
+    const w0 = weekOf(today());
+    return { main: `<h2>每週驗收</h2><div class="msg">這週（${md(w0)}–${md(addDays(w0, 6))}）學的新字，預設 ${mdw(addDays(w0, 7))} 驗收；最早 ${mdw(addDays(w0, 6))} 可以提早考，沒空的話最晚到 ${mdw(addDays(w0, 13))}。</div>
       <div class="muted">拼寫 10 題＋題組 20 題（詞彙題 12、詞性變化 4、迷你文意選填一篇 4 空），兩部分各要答對八成才過關。沒過可以隔天補考，最多兩次。</div>${hist}` };
   }
   const c = canTakeTest(wk), a = attempts(wk), scope = weekScope(wk);
-  return { main: `<h2>週六驗收 · ${md(wk)}–${md(addDays(wk, 6))} 這週</h2>
+  return { main: `<h2>每週驗收 · ${md(wk)}–${md(addDays(wk, 6))} 這週</h2>
+    <div class="msg">預設驗收日 ${mdw(addDays(wk, 7))}，最晚 ${mdw(addDays(wk, 13))} 前要考完（補考也算在內）。</div>
     <div class="muted">範圍：這週學的 ${scope.length} 個字${weekResult(addDays(wk, -7)) === 'failed' ? '（含上週驗收的錯字）' : ''}。拼寫 10 題＋題組 20 題，兩部分各要八成才過關。</div>
     ${a.map(x => `<div class="msg ${x.passed ? 'ok' : 'warn'}">${KIND[a.indexOf(x)]}（${md(x.date)}）：拼寫 ${x.spellScore}/${x.spellTotal}、題組 ${x.mcScore}/${x.mcTotal} — ${x.passed ? '過關' : '沒過'}</div>`).join('')}
     ${c.ok ? `<button class="btn dark" data-act="startTest">開始${KIND[c.kind]}${c.kind ? '（新的考卷）' : ''}</button>` : `<div class="msg">${esc(c.why)}</div>`}${hist}` };
@@ -364,11 +365,11 @@ function paperView(T) {
   if (T.stage !== 'mc') {
     const nS = p.spell.filter((_, i) => String(A['s' + i] || '').trim()).length;
     return { left: `<div class="lbl pad">驗收中</div><div class="note">先寫拼寫，送出後才會看到題組（題組的選項裡可能有拼寫的答案，所以拼寫送出後就不能再改）。</div>`,
-      main: `<div class="quizbar"><b>週六驗收 · ${KIND[T.kind]} · 第一部分</b><span>拼寫 ${nS} / ${p.spell.length}</span></div>
+      main: `<div class="quizbar"><b>每週驗收 · ${KIND[T.kind]} · 第一部分</b><span>拼寫 ${nS} / ${p.spell.length}</span></div>
       <div class="paper"><div class="lbl">一、拼寫（看中文和詞性，寫出英文）</div>${sec1}
       <div class="row">${S.confirmSubmit ? `<span class="warn-t">還有 ${p.spell.length - nS} 題沒寫，確定送出拼寫？</span><button class="btn dark" data-act="toMC">確定送出</button><button class="btn ghost" data-act="cancelSubmit">再檢查</button>` : `<button class="btn dark" data-act="toMC">送出拼寫，進入題組</button>`}</div></div>` };
   }
-  const main = `<div class="quizbar"><b>週六驗收 · ${KIND[T.kind]} · 第二部分</b><span>已作答 ${answered} / ${total}</span></div>
+  const main = `<div class="quizbar"><b>每週驗收 · ${KIND[T.kind]} · 第二部分</b><span>已作答 ${answered} / ${total}</span></div>
     <div class="paper">
       <div class="muted">拼寫已送出（${p.spell.length} 題）。</div>
       <div class="lbl">二、詞彙題</div>${sec2}
@@ -412,7 +413,7 @@ function parentView() {
       <div class="kpi"><b>${done} / 7</b><span>完成天數</span></div>
       <div class="kpi"><b>${a[0] ? a[0].spellScore + ' / ' + a[0].spellTotal : '—'}</b><span>拼寫（正式）</span></div>
       <div class="kpi"><b>${a[0] ? a[0].mcScore + ' / ' + a[0].mcTotal : '—'}</b><span>題組（正式）</span></div>
-      <div class="kpi ${r === 'passed' ? 'good' : (r === 'failed' || r === 'missed') ? 'bad' : ''}"><b>${lbl}</b><span>週六驗收</span></div>
+      <div class="kpi ${r === 'passed' ? 'good' : (r === 'failed' || r === 'missed') ? 'bad' : ''}"><b>${lbl}</b><span>每週驗收</span></div>
     </div>
     <div class="lbl">每日紀錄</div>
     <table class="tbl"><thead><tr><th>日期</th><th>新字</th><th>小測驗</th><th>複習</th><th>診斷字</th><th>完成</th></tr></thead><tbody>
@@ -427,6 +428,9 @@ function parentView() {
     <div class="lbl">預計完成月份</div>
     <div class="${onTrack === false ? 'warn-t' : ''}">${st.finish ? ymLabel(st.finish) + (onTrack ? '（趕得上）' : '（比目標晚）') : '資料還不夠（需要幾天的紀錄）'}</div>
     <div class="muted">依最近 ${st.span} 天每天約 ${st.rate.toFixed(1)} 個第 3–5 級字的速度估算。</div>
+    <div class="lbl">預設驗收日</div>
+    <div class="row"><select data-change="setCheckDow">${[0, 1, 2, 3, 4, 5, 6].map(i => `<option value="${i}" ${checkDow() === i ? 'selected' : ''}>每週${WD[i]}</option>`).join('')}</select></div>
+    <div class="muted">驗收考的是前 7 天學的字；當天沒空，之後 6 天內都可以補做。改了之後從新的一週開始照新的日子算。</div>
     <div class="lbl">段考範圍</div>
     <div>${e && e.from ? `${esc(tagLabel(e.from))} – ${esc(tagLabel(e.to))}，${mdw(e.date)}${examActive() ? '' : '（已結束）'}` : '沒有設定'}</div>
     <div class="note">家長帳號只能查看。密碼可在 Google 試算表的「帳號」工作表修改。</div>`;
@@ -441,7 +445,8 @@ function render() {
   if (!READY) { app.innerHTML = `<div class="login"><div class="card"><h1>單字日課</h1><div class="muted">載入中…</div></div></div>`; return; }
   const v = (VIEWS[S.screen] || homeView)();
   const left = v.left !== undefined ? v.left : (AUTH.role === 'child' ? tasksPanel() : '');
-  app.innerHTML = header() + `<div class="cols">${left ? `<aside class="col-l">${left}</aside>` : ''}<main class="col-m">${v.main}</main><aside class="col-r">${v.right || ''}</aside></div>${S.toast ? `<div class="toast">${esc(S.toast)}</div>` : ''}`;
+  const drill = ['practice', 'review', 'diag'].includes(S.screen) || (S.screen === 'diag' && S.dg && !S.dg.done);
+  app.innerHTML = header() + `<div class="cols ${drill ? 'drill' : ''}">${left ? `<aside class="col-l">${left}</aside>` : ''}<main class="col-m">${v.main}</main><aside class="col-r">${v.right || ''}</aside></div>${S.toast ? `<div class="toast">${esc(S.toast)}</div>` : ''}`;
   focusAuto();
 }
 function focusAuto() { const el = $('#app [autofocus]'); if (el) el.focus({ preventScroll: true }); }
@@ -494,7 +499,7 @@ const ACT = {
   pracMove(d) { const n = todayNew().length; S.prac.i = Math.max(0, Math.min(n - 1, S.prac.i + +d)); S.prac.phase = 'look'; render(); },
   pracBack() { S.prac.phase = 'look'; render(); },
   flip() { const P = S.prac; P.mode = P.mode === 'B' ? 'A' : 'B'; P.phase = 'look'; P.show = P.show || 'zh'; P.flipAnim = true; render(); },
-  cardShow(k) { S.prac.show = k; render(); },
+  cardShow(k) { if (S.prac.show !== k) S.prac.segAnim = true; S.prac.show = k; render(); },
   quizAgain() { const P = S.prac; Object.assign(P, { quiz: true, qlist: shuffle(todayNew().map(p => p.wid)), qi: 0, qscore: 0, qwrong: [], qresults: [], phase: 'type', retry: true }); render(); },
   pracCheck(fd) {
     const t = String(fd.get('t') || '').trim(); if (!t) return;
@@ -568,9 +573,17 @@ const ACT = {
     rows().filter(p => (p.status === 'learning' || p.status === 'known') && inRange(p.tag, { from, to }) && p.due > today()).forEach(p => patchP(p.wid, { due: today() })); toast('段考範圍已儲存'); render();
   },
   clearExam() { setSetting('exam', ''); S.rev = null; render(); },
-  startTest() {
+  async startTest() {
     const wk = activeCheckWeek(); const c = canTakeTest(wk); if (!c.ok) return toast(c.why);
-    S.test = { wk, kind: c.kind, paper: makePaper(wk), ans: {} }; saveDraft(); render(); $('.col-m').scrollTop = 0;
+    let qb = QB;
+    if (!DEMO) {
+      toast('出題中…');
+      try {
+        const r = await call('bank', { wids: uniq([...weekScope(wk), ...learnedIds()]) });
+        qb = { vocab: QB.vocab.concat(r.bank.vocab), pos: QB.pos.concat(r.bank.pos), cloze: QB.cloze.concat(r.bank.cloze) };
+      } catch (e) { toast('題庫讀取失敗，改用自動出題：' + e.message); }
+    }
+    S.test = { wk, kind: c.kind, paper: makePaper(wk, qb), ans: {} }; saveDraft(); S.toast = ''; render(); $('.col-m').scrollTop = 0;
   },
   submitTest() {
     const T = S.test; const total = T.paper.spell.length + paperTotal(T.paper);
@@ -591,7 +604,11 @@ const ACT = {
   },
   cancelSubmit() { S.confirmSubmit = false; render(); },
   closeResult() { S.test = null; render(); },
-  parentWeek(v) { S.parentWeek = v; render(); }
+  parentWeek(v) { S.parentWeek = v; render(); },
+  async setCheckDow(v) {
+    try { await call('save', { data: { settings: { checkDow: String(v) } } }); DB.settings.checkDow = String(v); toast('預設驗收日已改成每週' + WD[+v]); }
+    catch (e) { toast('儲存失敗：' + e.message); }
+  }
 };
 
 document.addEventListener('click', e => {

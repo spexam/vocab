@@ -26,7 +26,9 @@ function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padSta
 function parseYmd(s) { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); }
 function addDays(s, n) { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
 function dow(s) { return parseYmd(s).getDay(); }
-function weekOf(s) { return addDays(s, -dow(s)); } // 週日開始
+/** 學習週從「預設驗收日」那天開始算 7 天；驗收考的是剛結束的那一週 */
+function checkDow() { const v = (typeof DB !== 'undefined' && DB.settings.checkDow !== undefined && DB.settings.checkDow !== '') ? +DB.settings.checkDow : 0; return isNaN(v) ? 0 : ((v % 7) + 7) % 7; }
+function weekOf(s) { return addDays(s, -((dow(s) - checkDow() + 7) % 7)); }
 function diffDays(a, b) { return Math.round((parseYmd(b) - parseYmd(a)) / 86400000); }
 const WD = '日一二三四五六';
 function md(s) { const d = parseYmd(s); return (d.getMonth() + 1) + '/' + d.getDate(); }
@@ -106,7 +108,7 @@ function demoCall(action, extra) {
   if (action === 'load') return Promise.resolve({ ok: true, data: JSON.parse(JSON.stringify(store)) });
   if (action === 'notify') { console.log('[通知家長]', extra.subject, extra.body); return Promise.resolve({ ok: true, sent: false }); }
   if (action === 'save') {
-    if (AUTH.role !== 'child') return Promise.reject(new Error('家長帳號只能查看'));
+    if (AUTH.role !== 'child' && !parentOnlyCheckDow(extra.data)) return Promise.reject(new Error('家長帳號只能查看'));
     const d = extra.data;
     Object.keys(keys).forEach(k => (d[k] || []).forEach(row => {
       const flat = {}; Object.keys(row).forEach(c => flat[c] = (row[c] && typeof row[c] === 'object') ? JSON.stringify(row[c]) : row[c]);
@@ -120,6 +122,7 @@ function demoCall(action, extra) {
   return Promise.reject(new Error('unknown'));
 }
 
+function parentOnlyCheckDow(d) { return d && Object.keys(d).join() === 'settings' && Object.keys(d.settings).join() === 'checkDow'; }
 function ingest(data) {
   (data.progress || []).forEach(r => {
     r.wid = String(r.wid); ['lv', 'box', 'right', 'wrong', 'ord'].forEach(k => r[k] = num(r[k]));
@@ -248,14 +251,15 @@ function recomputeCompleted() {
   if (done !== !!d.completed) updDay({ completed: done });
 }
 
-/* ---------- 週六驗收 ---------- */
+/* ---------- 每週驗收 ----------
+ * 週 wk 的範圍 = wk..wk+6 學的新字；最早 wk+6（週最後一天）可考，預設 wk+7（驗收日），最晚 wk+13，過了就算沒過。 */
 function attempts(wk) { return Object.values(DB.tests).filter(t => t.week === wk && t.date).sort((a, b) => a.id < b.id ? -1 : 1); }
 function weekHasWords(wk) { const end = addDays(wk, 6); return rows().some(p => NEW_SOURCES.includes(p.source) && p.added >= wk && p.added <= end && p.status !== 'removed'); }
 function weekResult(wk) {
   const a = attempts(wk);
   if (a.some(x => x.passed)) return 'passed';
   if (a.length >= 3) return 'failed';
-  const expired = today() >= addDays(wk, 13);
+  const expired = today() >= addDays(wk, 14);
   if (!a.length) return expired && weekHasWords(wk) ? 'missed' : 'none';
   return expired ? 'failed' : 'pending';
 }
@@ -268,9 +272,9 @@ function weekScope(wk) {
 }
 function activeCheckWeek() {
   const t = today(), cur = weekOf(t);
-  if (dow(t) === 6) return cur;
   const prev = addDays(cur, -7), r = weekResult(prev);
   if (r === 'pending' || (r === 'none' && weekHasWords(prev))) return prev;
+  if (t === addDays(cur, 6) && weekHasWords(cur)) return cur; // 週最後一天可以提早考
   return null;
 }
 function canTakeTest(wk) {
@@ -304,7 +308,7 @@ function autoVocabQ(wid) {
   const opts = shuffle([o.w, ...cands.map(c => c.w)]);
   return { t: 'mean', id: 'M' + wid, wid, q: `下列哪一個字的意思是「${o.zh}」（${o.pos}）？`, opts, ans: opts.indexOf(o.w), exp: `答案 ${o.w}。其他選項：` + cands.map(c => `${c.w}（${c.zh}）`).join('；') };
 }
-function makePaper(wk) {
+function makePaper(wk, qb = QB) {
   const a = attempts(wk);
   const usedQ = new Set(a.flatMap(x => [...(x.paper.vocab || []), ...(x.paper.pos || [])].map(q => q.id)).concat(a.map(x => x.paper.cloze && x.paper.cloze.id)));
   const usedSpell = new Set(a.flatMap(x => x.paper.spell || []));
@@ -316,15 +320,15 @@ function makePaper(wk) {
   if (spell.length < 10) spell = spell.concat(rank(learned.filter(id => !spell.includes(id))).slice(0, 10 - spell.length));
   // 詞彙 12
   const vocab = []; const covered = new Set();
-  const pushBank = set => { for (const q of shuffle(QB.vocab.filter(q => set.has(String(q.wid)) && !usedQ.has(q.id)))) { if (vocab.length >= 12) return; if (covered.has(String(q.wid))) continue; vocab.push(Object.assign({ t: 'bank' }, q, { wid: String(q.wid) })); covered.add(String(q.wid)); } };
+  const pushBank = set => { for (const q of shuffle(qb.vocab.filter(q => set.has(String(q.wid)) && !usedQ.has(q.id)))) { if (vocab.length >= 12) return; if (covered.has(String(q.wid))) continue; vocab.push(Object.assign({ t: 'bank' }, q, { wid: String(q.wid) })); covered.add(String(q.wid)); } };
   const pushAuto = ids => { for (const id of shuffle(ids)) { if (vocab.length >= 12) return; if (covered.has(id) || !W[id]) continue; const q = autoVocabQ(id); if (q) { vocab.push(q); covered.add(id); } } };
   pushBank(scopeSet); pushAuto(scope); pushBank(learnedSet); pushAuto(learned);
   // 詞性變化 4
   const pos = [];
-  for (const set of [scopeSet, learnedSet]) for (const q of shuffle(QB.pos.filter(q => set.has(String(q.wid)) && !usedQ.has(q.id)))) { if (pos.length < 4 && !pos.some(x => x.id === q.id)) pos.push(Object.assign({}, q, { wid: String(q.wid) })); }
+  for (const set of [scopeSet, learnedSet]) for (const q of shuffle(qb.pos.filter(q => set.has(String(q.wid)) && !usedQ.has(q.id)))) { if (pos.length < 4 && !pos.some(x => x.id === q.id)) pos.push(Object.assign({}, q, { wid: String(q.wid) })); }
   // 文意選填 1 篇
   const pool = new Set([...scope, ...learned]);
-  const arts = QB.cloze.map(c => ({ c, hit: c.wids.filter(w => w && pool.has(String(w))).length, used: usedQ.has(c.id) })).filter(x => x.hit > 0).sort((x, y) => (x.used - y.used) || (y.hit - x.hit));
+  const arts = qb.cloze.map(c => ({ c, hit: c.wids.filter(w => w && pool.has(String(w))).length, used: usedQ.has(c.id) })).filter(x => x.hit > 0).sort((x, y) => (x.used - y.used) || (y.hit - x.hit));
   const cloze = arts.length ? arts[0].c : null;
   // 不足時以詞彙題補到 20 題
   const extraNeed = (4 - pos.length) + (cloze ? 0 : 4);
@@ -354,7 +358,7 @@ function checkAlerts() {
   for (const [a, b] of [[w1, w2], [addDays(w1, 7), w1]]) {
     if (bad(weekResult(a)) && bad(weekResult(b)) && !DB.settings['notified_' + a]) {
       setSetting('notified_' + a, today());
-      call('notify', { subject: '單字日課：連續兩週驗收沒過', body: `${md(b)} 那週與 ${md(a)} 那週的週六驗收都沒有通過，請到家長週報查看錯字與分數。` }).catch(() => {});
+      call('notify', { subject: '單字日課：連續兩週驗收沒過', body: `${md(b)} 那週與 ${md(a)} 那週的每週驗收都沒有通過，請到家長週報查看錯字與分數。` }).catch(() => {});
     }
   }
 }
