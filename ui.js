@@ -4,7 +4,7 @@
 const S = { screen: 'home', prac: null, rev: null, dg: null, test: null, inputMsg: null, parentWeek: null, loginRole: 'child', loginErr: '', confirmSubmit: false, toast: '' };
 
 function speak(w) { try { const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }
-function go(screen) { S.screen = screen; S.confirmSubmit = false; if (screen === 'review') startReview(); render(); }
+function go(screen) { S.screen = screen; S.paperId = null; S.confirmSubmit = false; if (screen === 'review') startReview(); render(); }
 function toast(msg) { S.toast = msg; render(); clearTimeout(toast.t); toast.t = setTimeout(() => { S.toast = ''; render(); }, 3500); }
 
 /* ---------- 共用區塊 ---------- */
@@ -407,9 +407,12 @@ function testResultView(T) {
 
 /* ---------- 家長週報 ---------- */
 function parentView() {
+  if (S.paperId && DB.tests[S.paperId]) return parentPaperView(DB.tests[S.paperId]);
   const firstDay = Object.keys(DB.daily).sort()[0] || today();
   const weeks = []; for (let w = weekOf(today()); w >= weekOf(firstDay); w = addDays(w, -7)) weeks.push(w);
-  const wk = S.parentWeek && weeks.includes(S.parentWeek) ? S.parentWeek : weeks[0];
+  // 預設顯示「最近一個該驗收的週」：本週還沒到驗收時間（週最後一天前），就先顯示上一週
+  const defWk = (today() < addDays(weeks[0], 6) && weeks[1]) ? weeks[1] : weeks[0];
+  const wk = S.parentWeek && weeks.includes(S.parentWeek) ? S.parentWeek : defWk;
   const days = [...Array(7)].map((_, i) => addDays(wk, i));
   const done = days.filter(d => dayRow(d).completed).length;
   const a = attempts(wk), r = weekResult(wk), st = stats();
@@ -430,7 +433,7 @@ function parentView() {
     <table class="tbl"><thead><tr><th>日期</th><th>新字</th><th>小測驗</th><th>複習</th><th>診斷字</th><th>完成</th></tr></thead><tbody>
     ${days.map(d => { const x = dayRow(d); const nw = todayNew(d).length; return `<tr><td>${mdw(d)}</td><td>${nw || '—'}</td><td>${x.quizTotal ? x.quizScore + '/' + x.quizTotal : '—'}</td><td>${x.reviewTotal ? x.reviewRight + '/' + x.reviewTotal : (x.reviewDone ? '無到期' : '—')}</td><td>${x.diagTotal ? x.diagRight + '/' + x.diagTotal : '—'}</td><td>${x.completed ? '✓' : ''}</td></tr>`; }).join('')}</tbody></table>
     <div class="lbl">驗收與補考</div>
-    ${a.length ? `<table class="tbl"><thead><tr><th>次別</th><th>日期</th><th>拼寫</th><th>題組</th><th>結果</th></tr></thead><tbody>${a.map((x, i) => `<tr><td>${KIND[i]}</td><td>${mdw(x.date)}</td><td>${x.spellScore}/${x.spellTotal}</td><td>${x.mcScore}/${x.mcTotal}</td><td>${x.passed ? '過關' : '沒過'}</td></tr>`).join('')}</tbody></table>` : '<div class="muted">這週還沒有驗收紀錄。</div>'}
+    ${a.length ? `<table class="tbl"><thead><tr><th>次別</th><th>日期</th><th>拼寫</th><th>題組</th><th>結果</th><th></th></tr></thead><tbody>${a.map((x, i) => `<tr><td>${KIND[i]}</td><td>${mdw(x.date)}</td><td>${x.spellScore}/${x.spellTotal}</td><td>${x.mcScore}/${x.mcTotal}</td><td>${x.passed ? '過關' : '沒過'}</td><td>${x.paper && x.paper.spell ? `<button class="btn ghost" data-act="viewPaper" data-arg="${esc(x.id)}">看考卷</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="muted">這週還沒有驗收紀錄。</div>'}
     ${autoWordsHtml()}
     <div class="lbl">這週錯字（最後一次驗收）${r === 'failed' ? '· 已排入下週' : ''}</div><div class="chips">${wrong.map(w => `<span class="chip" title="${esc(getWord(w).zh)}">${esc(getWord(w).w)} <small>${esc(getWord(w).zh)}</small></span>`).join('') || '<span class="muted">沒有</span>'}</div>`;
   const right = `<div class="lbl">整體進度</div>
@@ -447,6 +450,39 @@ function parentView() {
     <div>${e && e.from ? `${esc(tagLabel(e.from))} – ${esc(tagLabel(e.to))}，${mdw(e.date)}${examActive() ? '' : '（已結束）'}` : '沒有設定'}</div>
     <div class="note">家長帳號只能查看。密碼可在 Google 試算表的「帳號」工作表修改。</div>`;
   return { main, right };
+}
+
+/* 家長看考卷：整份題目、孩子的答案、正確答案 */
+function parentPaperView(x) {
+  const p = x.paper, A = x.answers || {}, res = gradePaper(p, A).res;
+  const mark = k => res[k] ? '<span class="ok-mark">✓</span>' : '<span class="bad-mark">✗</span>';
+  const ansTxt = v => (v === undefined || v === '' || v === null) ? '<span class="muted">未作答</span>' : null;
+  let n = 0;
+  const spell = p.spell.map((wid, i) => { n++; const o = getWord(wid); const v = A['s' + i];
+    return `<tr class="${res['s' + i] ? '' : 'wrong'}"><td>${n}</td><td>${esc(o.pos)} ${esc(o.zh)}</td><td>${ansTxt(v) || esc(v)}</td><td><b>${esc(o.w)}</b></td><td>${mark('s' + i)}</td></tr>`; }).join('');
+  const vocab = p.vocab.map((q, i) => { n++; const v = A['v' + i];
+    return `<tr class="${res['v' + i] ? '' : 'wrong'}"><td>${n}</td><td>${esc(q.q)}<div class="muted">${q.opts.map((o, k) => `(${L[k]}) ${esc(o)}`).join('　')}</div></td><td>${ansTxt(v) || '(' + L[v] + ') ' + esc(q.opts[v] || '')}</td><td><b>(${L[q.ans]}) ${esc(q.opts[q.ans])}</b></td><td>${mark('v' + i)}</td></tr>`; }).join('');
+  const pos = p.pos.map((q, i) => { n++; const v = A['p' + i];
+    return `<tr class="${res['p' + i] ? '' : 'wrong'}"><td>${n}</td><td>${esc(q.q)}</td><td>${ansTxt(v) || esc(v)}</td><td><b>${esc(q.ans[0])}</b></td><td>${mark('p' + i)}</td></tr>`; }).join('');
+  let cloze = '';
+  if (p.cloze) {
+    const start = n;
+    const text = esc(p.cloze.text).replace(/__(\d)__/g, (_, d) => `<b class="blank">(${start + +d + 1})</b>`);
+    cloze = `<div class="lbl">四、迷你文意選填</div><div class="article">${text}</div><div class="muted">${p.cloze.opts.map((o, k) => `(${L[k]}) ${esc(o)}`).join('　')}</div>
+      <table class="tbl paper-tbl"><thead><tr><th>#</th><th></th><th>孩子的答案</th><th>正確答案</th><th></th></tr></thead><tbody>${p.cloze.ans.map((a, i) => { n++; const v = A['c' + i];
+        return `<tr class="${res['c' + i] ? '' : 'wrong'}"><td>${n}</td><td>第 ${i + 1} 空</td><td>${ansTxt(v) || '(' + L[v] + ') ' + esc(p.cloze.opts[v] || '')}</td><td><b>(${L[a]}) ${esc(p.cloze.opts[a])}</b></td><td>${mark('c' + i)}</td></tr>`; }).join('')}</tbody></table>`;
+  }
+  const head = '<thead><tr><th>#</th><th>題目</th><th>孩子的答案</th><th>正確答案</th><th></th></tr></thead>';
+  const main = `<div class="row between"><h2>考卷：${md(x.week)}–${md(addDays(x.week, 6))} ${esc(x.kind || '')}（${mdw(x.date)}）</h2><button class="btn ghost" data-act="closePaper">回到週報</button></div>
+    <div class="kpis"><div class="kpi ${x.spellScore >= Math.ceil(x.spellTotal * .8) ? 'good' : 'bad'}"><b>${x.spellScore} / ${x.spellTotal}</b><span>拼寫</span></div>
+      <div class="kpi ${x.mcScore >= Math.ceil(x.mcTotal * .8) ? 'good' : 'bad'}"><b>${x.mcScore} / ${x.mcTotal}</b><span>題組</span></div>
+      <div class="kpi ${x.passed ? 'good' : 'bad'}"><b>${x.passed ? '過關' : '沒過'}</b><span>結果</span></div></div>
+    <div class="lbl">一、拼寫</div><table class="tbl paper-tbl">${head.replace('題目', '中文')}<tbody>${spell}</tbody></table>
+    <div class="lbl">二、詞彙題</div><table class="tbl paper-tbl">${head}<tbody>${vocab}</tbody></table>
+    ${pos ? `<div class="lbl">三、詞性變化</div><table class="tbl paper-tbl">${head}<tbody>${pos}</tbody></table>` : ''}
+    ${cloze}
+    <div class="row"><button class="btn ghost" data-act="closePaper">回到週報</button></div>`;
+  return { main, right: `<div class="lbl">說明</div><div class="note">紅底是答錯或沒寫的題目。拼寫只要拼對主字或並列寫法就算對。</div>` };
 }
 
 function autoWordsHtml() {
@@ -635,7 +671,9 @@ const ACT = {
   },
   cancelSubmit() { S.confirmSubmit = false; render(); },
   closeResult() { S.test = null; render(); },
-  parentWeek(v) { S.parentWeek = v; render(); },
+  parentWeek(v) { S.parentWeek = v; S.paperId = null; render(); },
+  viewPaper(id) { S.paperId = id; render(); try { window.scrollTo(0, 0); } catch (e) {} },
+  closePaper() { S.paperId = null; render(); },
   async fixZh(fd) {
     const wid = fd.get('wid'), zh = String(fd.get('zh')).trim(); if (!zh) return;
     try { await call('save', { data: { progress: [{ wid, zh, note: '自動查詢（家長已確認）' }] } }); Object.assign(DB.progress[wid], { zh, note: '自動查詢（家長已確認）' }); toast('已儲存'); render(); }
