@@ -201,22 +201,27 @@ function practiceView() {
       <div class="row">${nav}${navR}</div></div>`;
     right = blankPanel('卡片模式：答案只在答案區顯示。');
   } else {
-    if (P.phase === 'look') {
-      stage = `<div class="stage fixed ${P.flipAnim ? 'flip-in' : ''}">
-        <div class="slot-word xl">${esc(o.w)}</div>
-        <div class="zh2"><span class="muted">${esc(o.pos)}</span> ${esc(o.zh)}</div>
-        <div class="slot-hint"><button class="btn ghost icon" data-act="speak" data-arg="${esc(o.w)}" aria-label="播放發音">🔊</button></div>
-        <div class="slot-input"><div class="row nowrap">${nav}<button class="btn" data-act="hide" autofocus>遮起來，我來拼</button>${navR}</div></div>
-        <div class="slot-fb"><div class="muted">← → 方向鍵也可以換字</div></div></div>`;
-    } else {
-      stage = spellStage(o, { phase: P.phase, form: 'pracCheck', typed: P.typed, hint: '提示：' + hintOf(o.w),
-        buttons: P.phase === 'right' ? `<button class="btn" data-act="pracBack" autofocus>回到背誦（Enter）</button>${navR.replace('btn ghost', 'btn ghost')}`
-          : P.phase === 'wrong' ? `<button class="btn" data-act="pracRetry" autofocus>再拼一次</button><button class="btn ghost" data-act="pracBack">回到背誦</button>` : '' });
-    }
+    const cover = P.phase !== 'look';
+    const ph = P.phase;
+    const top = cover
+      ? (ph === 'type' ? `<form data-submit="pracCheck" class="spellform"><input name="t" class="spell" autocomplete="off" spellcheck="false" autocapitalize="off" autofocus placeholder="憑記憶打出英文，按 Enter"></form>`
+        : `<input class="spell ${ph === 'right' ? 'is-ok' : 'is-bad'}" value="${esc(P.typed)}" disabled>`)
+      : `<div class="slot-word xl">${esc(o.w)}</div>`;
+    const fb = !cover ? `<div class="muted">← → 方向鍵也可以換字</div>`
+      : ph === 'type' ? `<div class="muted">提示：${esc(hintOf(o.w))}</div>`
+      : ph === 'right' ? `<div class="fb fade ok">✓ 答對了　<b>${esc(o.w)}</b></div>`
+      : `<div class="fb fade bad">正確答案　<b>${esc(o.w)}</b></div>`;
+    const mid = ph === 'wrong' ? `<button class="btn ghost" data-act="pracRetry">再拼一次</button>` : '';
+    stage = `<div class="stage fixed p2 ${P.flipAnim ? 'flip-in' : ''}">
+      <div class="p2-top">${top}</div>
+      <div class="p2-zh"><span class="zh2"><span class="muted">${esc(o.pos)}</span> ${esc(o.zh)}</span><button class="btn ghost icon" data-act="speak" data-arg="${esc(o.w)}" aria-label="播放發音">🔊</button></div>
+      <div class="p2-nav">${nav}${mid}${(ph === 'right' || ph === 'wrong' ? navR.replace('btn ghost', 'btn').replace('data-act', 'autofocus data-act') : navR)}</div>
+      <div class="p2-fb">${fb}</div></div>`;
     right = P.phase === 'look' ? wordPanel(p.wid, { foot: '按「遮起來」之後，這一欄會變淡、遮住拼法。' }) : P.phase === 'type' ? maskedPanel(p.wid) : wordPanel(p.wid);
   }
   P.flipAnim = false; P.segAnim = false;
-  const main = `<div class="row between"><div class="muted">背誦練習 · 第 ${P.i + 1} / ${n} 個字</div>${flipBtn}</div>
+  const coverBtn = P.mode === 'B' ? '' : P.phase === 'look' ? `<button class="btn" data-act="hide" ${P.phase === 'look' ? 'autofocus' : ''}>遮起來，我來拼</button>` : `<button class="btn ghost" data-act="pracBack">打開，看字</button>`;
+  const main = `<div class="row between"><div class="muted">背誦練習 · 第 ${P.i + 1} / ${n} 個字</div><div class="row nowrap">${coverBtn}${flipBtn}</div></div>
     ${dots(n, P.i, new Set(), 'pracGo')}
     ${stage}
     <div class="row between"><div class="muted">${P.mode === 'B' ? '先想答案，再看答案區。' : '看字 → 遮起來 → 憑記憶拼'}</div><div class="row">${quizBtn}</div></div>`;
@@ -522,7 +527,7 @@ const ACT = {
   autoFill() { const n = autoFill(); S.inputMsg = { kind: n ? 'ok' : 'warn', html: n ? `已補入 ${n} 個字。` : '沒有可以補的字。' }; updDay({ newTarget: newTarget(), newWords: todayNew().length }); render(); },
   hide() { S.prac.phase = 'type'; render(); },
   pracGo(i) { S.prac.i = +i; S.prac.phase = 'look'; render(); },
-  pracMove(d) { const n = todayNew().length; S.prac.i = Math.max(0, Math.min(n - 1, S.prac.i + +d)); S.prac.phase = 'look'; render(); },
+  pracMove(d) { const n = todayNew().length; S.prac.i = Math.max(0, Math.min(n - 1, S.prac.i + +d)); S.prac.phase = S.prac.phase === 'look' || S.prac.mode === 'B' ? 'look' : 'type'; render(); },
   pracBack() { S.prac.phase = 'look'; render(); },
   flip() { const P = S.prac; P.mode = P.mode === 'B' ? 'A' : 'B'; P.phase = 'look'; P.show = P.show || 'zh'; P.flipAnim = true; render(); },
   cardShow(k) { if (S.prac.show !== k) S.prac.segAnim = true; S.prac.show = k; render(); },
